@@ -1389,13 +1389,32 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 22px;
+      gap: 28px;
       font-size: 11.5px;
       letter-spacing: 1.5px;
       color: var(--muted);
     }
     .sub-link { cursor: pointer; padding: 3px 2px; }
     .sub-link:hover, .sub-link:active { color: var(--champagne); }
+
+    .next-game-tip {
+      margin-top: 2px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      align-self: center;
+      background: rgba(255, 224, 236, 0.12);
+      border: 1px dashed rgba(255, 218, 232, 0.45);
+      color: #ffe8f0;
+      font-size: 11.5px;
+      letter-spacing: 1.4px;
+      cursor: pointer;
+      animation: tipGlow 2.4s ease-in-out infinite;
+    }
+    .next-game-tip:active { transform: scale(0.96); }
+    @keyframes tipGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(255, 206, 224, 0); opacity: 0.88; }
+      50% { box-shadow: 0 0 14px rgba(255, 206, 224, 0.28); opacity: 1; }
+    }
 
     /* ==================== 底部翻页栏 ==================== */
     .bottom-nav {
@@ -2027,10 +2046,10 @@
           <div class="p5-bottom reveal d4">
             <button id="releaseLanternBtn" class="btn-champagne" type="button">点燃并放飞这盏孔明灯</button>
             <button id="extraLanternBtn" class="btn-outline" type="button">再放一盏陪伴灯</button>
+            <div id="nextGameTip" class="next-game-tip" role="button" tabindex="0">✦ 后面还有小游戏哦 · 点击去玩 →</div>
             <div class="sub-actions">
               <span id="posterLink" class="sub-link">保存纪念海报</span>
               <span id="replayLink" class="sub-link">回到封面</span>
-              <span id="editLink" class="sub-link">编辑</span>
             </div>
           </div>
         </div>
@@ -2039,9 +2058,9 @@
       <!-- 第 8 页：压轴小游戏 · 雪夜叠叠消（羊了个羊三消） -->
       <section class="page-sheet sheet-velvet state-far" data-idx="7">
         <div class="sheet-inner game-sheet">
-          <div class="eyebrow reveal d1">07 · SNOW MATCH</div>
-          <h2 class="page-title serif reveal d1">雪夜叠叠消</h2>
-          <div class="sheep-sub reveal d2">点亮顶层卡牌 · 槽内凑齐 3 张相同即可消除</div>
+          <div class="eyebrow reveal d1">07 · SPECIAL GAME</div>
+          <h2 id="sheepTitle" class="page-title serif reveal d1">专属游戏</h2>
+          <div class="sheep-sub reveal d2">点亮顶层卡牌 · 槽内凑齐 3 张相同消除</div>
 
           <div class="sheep-hud reveal d2">
             <span id="sheepLevelTag">第 1 关 · 热身</span>
@@ -2096,26 +2115,6 @@
     </div>
     <button id="nextBtn" class="nav-arrow nav-next" type="button" aria-label="下一页">下一页 ›</button>
   </nav>
-
-  <!-- 编辑抽屉 -->
-  <div id="editDrawer" class="mask hidden">
-    <div class="drawer">
-      <div class="drawer-head">
-        <span class="drawer-title">微调文案与落款</span>
-        <button id="closeEditBtn" class="btn-mini" type="button">完成</button>
-      </div>
-      <div class="field"><label>对方称呼</label><input id="inputTo" maxlength="16" /></div>
-      <div class="field"><label>你的落款</label><input id="inputFrom" maxlength="16" /></div>
-      <div class="field"><label>相识日期</label><input id="inputDate" type="date" /></div>
-      <div class="field"><label>第 3 页短句</label><textarea id="inputP3" maxlength="140"></textarea></div>
-      <div class="field"><label>第 5 页新年寄语</label><textarea id="inputP4" maxlength="160"></textarea></div>
-      <div class="field"><label>四字印章</label><input id="inputStamp" maxlength="4" /></div>
-      <div class="drawer-btns">
-        <button id="copyUrlBtn" class="btn-champagne" type="button">复制当前专属链接</button>
-        <button id="exportHtmlBtn" class="btn-outline" type="button">导出定制版 index.html</button>
-      </div>
-    </div>
-  </div>
 
   <!-- 海报预览弹窗 -->
   <div id="posterModal" class="mask center hidden">
@@ -2372,6 +2371,8 @@
       $("p4From").textContent = fromSafe;
       $("userWishInput").placeholder = `写下${toSafe}的 2027 愿望…`;
       $("lanternOwnerTag").textContent = `2027 · ${toSafe}的心愿`;
+      $("sheepTitle").textContent = `${toSafe}专属游戏`;
+      $("nextGameTip").textContent = `✦ 后面还有${toSafe}专属游戏哦 · 点击去玩 →`;
       syncLanternWish();
 
       const stampEl = $("p4Stamp");
@@ -2383,7 +2384,6 @@
       });
 
       updateClock();
-      syncInputs();
     }
 
     function getDisplayWish() {
@@ -2936,7 +2936,7 @@
             this.ovMode = "win";
             setTimeout(() => fx.heartBurst(window.innerWidth * 0.3, window.innerHeight * 0.3), 260);
             setTimeout(() => fx.heartBurst(window.innerWidth * 0.7, window.innerHeight * 0.3), 520);
-            $("sheepOvTitle").textContent = `恭喜${toSafe}通关雪夜叠叠消`;
+            $("sheepOvTitle").textContent = `恭喜${toSafe}通关专属游戏`;
             $("sheepOvDesc").innerHTML = `你已加入今日 0.1% 幸运星<br />2027 一整年好运统统归你～`;
             $("sheepOvBadge").textContent = "✦ 2027 叠牌王者 · 满分好运 ✦";
             $("sheepOvBadge").style.display = "inline-block";
@@ -3679,112 +3679,6 @@
       $("posterModal").classList.remove("hidden");
     }
 
-    /* ==================== 编辑、分享与导出 ==================== */
-
-    function syncInputs() {
-      $("inputTo").value = state.toName;
-      $("inputFrom").value = state.fromName;
-      $("inputDate").value = state.meetDate;
-      $("inputP3").value = state.p3Text;
-      $("inputP4").value = state.p4Text;
-      $("inputStamp").value = state.stamp;
-    }
-
-    async function copyText(str, okMsg) {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(str);
-          showToast(okMsg);
-          return;
-        }
-      } catch (e) {}
-      const ta = document.createElement("textarea");
-      ta.value = str; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
-      showToast(okMsg);
-    }
-
-    function exportHtml() {
-      const toSafe = (state.toName || "你").trim();
-      const freshBundle = encryptBundle({
-        toName: toSafe,
-        fromName: (state.fromName || "我").trim(),
-        meetDate: state.meetDate,
-        stamp: state.stamp,
-        p2Lines: state.p2Lines,
-        p3Title: state.p3Title,
-        p3Text: state.p3Text,
-        p4Text: state.p4Text,
-        snowmanLines: SNOWMAN_LINES,
-        vouchers: BLIND_VOUCHERS,
-        conchBlessing: CONCH_BLESSING,
-        floatingLines: FLOATING_LINES,
-        lanternChars: LANTERN_CHARS,
-        globeLines: GLOBE_LINES
-      }, state.activePasscode || "2027");
-      const cfgBlock = `/* ENCRYPTED_BUNDLE_START */\n    const LOCKED_PAYLOAD = ${JSON.stringify(freshBundle)};\n    /* ENCRYPTED_BUNDLE_END */`;
-
-      const clone = document.documentElement.cloneNode(true);
-      const q = id => clone.querySelector(`#${id}`);
-      const titleEl = clone.querySelector("title");
-      if (titleEl) titleEl.textContent = "2027 · 雪夜来信";
-      const ogTitle = clone.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute("content", "2027 · 雪夜来信");
-      const ls = q("lockScreen"); if (ls) ls.classList.remove("unlocked", "gone");
-      const li = q("lockInput"); if (li) li.value = "";
-      const le = q("lockError"); if (le) le.textContent = "";
-
-      const bgEl = q("bgAtmosphere"); if (bgEl) bgEl.setAttribute("data-page", "0");
-      const pi = q("pageIndex"); if (pi) pi.textContent = "01 / 08";
-      const prevBtn = q("prevBtn"); if (prevBtn) prevBtn.classList.add("disabled");
-      const nextBtn = q("nextBtn"); if (nextBtn) nextBtn.classList.remove("disabled");
-
-      clone.querySelectorAll(".page-sheet").forEach((el, i) => {
-        el.classList.remove("state-active", "state-past", "state-next", "state-far");
-        if (i === 0) el.classList.add("state-active");
-        else if (i === 1) el.classList.add("state-next");
-        else el.classList.add("state-far");
-      });
-      clone.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === 0));
-      ["editDrawer", "posterModal"].forEach(id => { const el = q(id); if (el) el.classList.add("hidden"); });
-      const bgGrid = q("blindGrid"); if (bgGrid) bgGrid.innerHTML = "";
-      const bc = q("blindCount"); if (bc) bc.textContent = "轻点任意 1 张卡片，揭晓你的元旦奖品";
-      const sbd = q("sheepBoard"); if (sbd) sbd.innerHTML = "";
-      const str = q("sheepTray"); if (str) { str.innerHTML = ""; str.classList.remove("tray-warn"); }
-      const stp = q("sheepTempRow"); if (stp) stp.innerHTML = '<span class="sheep-temp-hint">暂存区（使用「移出」道具后暂放于此）</span>';
-      const sov = q("sheepOverlay"); if (sov) sov.classList.add("hidden");
-      const crown = q("snowmanCrown"); if (crown) crown.setAttribute("opacity", "0");
-      const fl = q("floatLayer"); if (fl) fl.innerHTML = "";
-      const img = q("posterImg"); if (img) img.removeAttribute("src");
-      const mBtn = q("musicBtn"); if (mBtn) mBtn.classList.remove("music-on");
-      const sBtn = q("snowToggleBtn"); if (sBtn) sBtn.textContent = "❄ 飘雪";
-      const gw = q("globeWhisper"); if (gw) gw.textContent = "轻点水晶球，看粉雪与蝴蝶起舞";
-      const sb = q("snowmanBubble"); if (sb) { sb.classList.remove("show"); sb.textContent = "点我或者扔个雪球试试"; }
-      const bcBtn = q("bigConchBtn"); if (bcBtn) bcBtn.classList.remove("opened");
-      const ch = q("conchHint"); if (ch) ch.classList.remove("hidden");
-      const cbc = q("conchBlessingCard"); if (cbc) { cbc.classList.remove("show"); cbc.removeAttribute("style"); cbc.textContent = ""; }
-      const uwi = q("userWishInput"); if (uwi) uwi.textContent = "";
-      const wl = q("wishLen"); if (wl) wl.textContent = "0 / 36";
-      const hl = q("heroLantern"); if (hl) hl.classList.remove("flying");
-      const fk = q("flownKeepsake"); if (fk) fk.classList.remove("show");
-      const rBtn = q("releaseLanternBtn"); if (rBtn) { rBtn.classList.remove("accepted"); rBtn.textContent = "点燃并放飞这盏孔明灯"; }
-      const tEl = q("toast"); if (tEl) { tEl.classList.remove("show"); tEl.textContent = ""; }
-
-      ["p1ToName", "p1Dates", "p2Title", "p2Lines", "p3Title", "p3Body", "p4Salutation", "p4Body", "p4From", "lanternWishPreview", "keepsakeQuote"].forEach(id => {
-        const el = q(id); if (el) el.textContent = "";
-      });
-      const out = ("<!DOCTYPE html>\n" + clone.outerHTML).replace(
-        /\/\* ENCRYPTED_BUNDLE_START \*\/[\s\S]*?\/\* ENCRYPTED_BUNDLE_END \*\//,
-        cfgBlock
-      );
-      const blob = new Blob([out], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = "index.html";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("已导出定制版 index.html");
-    }
-
     function bindEvents() {
       $("musicBtn").addEventListener("click", () => audio.toggle());
       $("snowToggleBtn").addEventListener("click", () => {
@@ -3976,25 +3870,27 @@
       window.addEventListener("touchmove", e => { if (e.touches && e.touches[0]) handleTrail(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
 
       document.addEventListener("keydown", e => {
-        if (!$("editDrawer").classList.contains("hidden")) return;
         if (document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
         if (e.key === "ArrowRight") goToPage(state.page + 1);
         else if (e.key === "ArrowLeft") goToPage(state.page - 1);
       });
 
       stage.addEventListener("click", e => {
-        if (e.target.closest("button, input, textarea, canvas, svg, .seal-wrap, .sub-link, .big-conch-btn, .lantern-wrap, .blind-card, .hero-lantern, .sheep-tile, .sheep-temp-tile, .sheep-tool-btn, .sheep-mini-btn, .sheep-ov-btn, .globe-wrap")) return;
+        if (e.target.closest("button, input, textarea, canvas, svg, .seal-wrap, .sub-link, .next-game-tip, .big-conch-btn, .lantern-wrap, .blind-card, .hero-lantern, .sheep-tile, .sheep-temp-tile, .sheep-tool-btn, .sheep-mini-btn, .sheep-ov-btn, .globe-wrap")) return;
         const x = e.clientX || window.innerWidth * 0.5;
         const y = e.clientY || window.innerHeight * 0.32;
         fx.burst(x, y, 22);
         fx.spawnButterfly(x, y);
       });
 
+      $("nextGameTip").addEventListener("click", e => {
+        e.stopPropagation();
+        audio.playChime();
+        fx.spawnButterfly(window.innerWidth * 0.5, window.innerHeight * 0.65);
+        goToPage(7);
+      });
       $("posterLink").addEventListener("click", generatePoster);
       $("replayLink").addEventListener("click", () => goToPage(0));
-      $("editLink").addEventListener("click", () => { syncInputs(); $("editDrawer").classList.remove("hidden"); });
-      $("closeEditBtn").addEventListener("click", () => $("editDrawer").classList.add("hidden"));
-      $("editDrawer").addEventListener("click", e => { if (e.target === $("editDrawer")) $("editDrawer").classList.add("hidden"); });
 
       $("closePosterBtn").addEventListener("click", () => $("posterModal").classList.add("hidden"));
       $("posterModal").addEventListener("click", e => { if (e.target === $("posterModal")) $("posterModal").classList.add("hidden"); });
@@ -4005,19 +3901,6 @@
         a.download = `2027-致${(state.toName || "你").trim()}.png`;
         document.body.appendChild(a); a.click(); a.remove();
       });
-
-      $("inputTo").addEventListener("input", e => { state.toName = e.target.value; render(); });
-      $("inputFrom").addEventListener("input", e => { state.fromName = e.target.value; render(); });
-      $("inputDate").addEventListener("change", e => { if (e.target.value) { state.meetDate = e.target.value; render(); } });
-      $("inputP3").addEventListener("input", e => { state.p3Text = e.target.value; render(); });
-      $("inputP4").addEventListener("input", e => { state.p4Text = e.target.value; render(); });
-      $("inputStamp").addEventListener("input", e => { state.stamp = e.target.value; render(); });
-
-      $("copyUrlBtn").addEventListener("click", () => {
-        const url = `${window.location.href.split("#")[0]}#cfg=${encodeCfg(state)}`;
-        copyText(url, window.location.protocol === "file:" ? "已复制配置链接（托管后即可发微信）" : "专属链接已复制");
-      });
-      $("exportHtmlBtn").addEventListener("click", exportHtml);
 
       document.addEventListener("visibilitychange", () => {
         if (document.hidden && state.musicPlaying) audio.stop();
