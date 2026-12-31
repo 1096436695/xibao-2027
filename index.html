@@ -1023,40 +1023,82 @@
     .letter-to { font-size: 16.5px; letter-spacing: 3px; color: var(--champagne); margin-bottom: 12px; }
     .letter-text { font-size: 14.8px; line-height: 2.15; letter-spacing: 1.5px; color: rgba(255, 246, 249, 0.94); white-space: pre-wrap; }
 
-    .fortune-box {
-      margin-top: 16px;
-      padding: 13px 15px;
-      border-radius: 14px;
-      background: rgba(251, 212, 223, 0.09);
-      border: 1px solid rgba(251, 212, 223, 0.32);
+    /* 第 6 页：大海螺点开显露唯一一句隐藏祝福 */
+    .conch-stage {
+      flex: 1;
+      margin-top: 12px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
+      justify-content: center;
+      text-align: center;
     }
-    .fortune-box.shaking { animation: lotShake 0.48s ease; }
-    @keyframes lotShake {
-      0%, 100% { transform: rotate(0deg); }
-      20% { transform: rotate(-2.5deg); }
-      45% { transform: rotate(2.5deg); }
-      70% { transform: rotate(-1.5deg); }
-    }
-    .fortune-left { text-align: left; flex: 1; }
-    .fortune-tag { font-size: 10.5px; letter-spacing: 2px; color: var(--champagne); }
-    .fortune-text { margin-top: 4px; font-size: 12.5px; line-height: 1.55; color: rgba(255, 245, 248, 0.9); }
-    .fortune-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(251, 212, 223, 0.58);
+    .big-conch-btn {
+      position: relative;
+      width: 96px;
+      height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      color: var(--champagne);
-      flex-shrink: 0;
-      background: rgba(251, 212, 223, 0.1);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: conchFloat 3.4s ease-in-out infinite;
+    }
+    @keyframes conchFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .big-conch-btn:active { transform: scale(0.94); }
+    .big-conch-btn.opened {
+      animation: none;
+      transform: scale(0.9) translateY(-3px);
+    }
+    .conch-halo {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 206, 224, 0.38) 0%, rgba(255, 190, 214, 0.1) 52%, transparent 72%);
+      animation: glowPulse 2.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .big-conch-svg {
+      position: relative;
+      z-index: 2;
+      width: 82px;
+      height: 82px;
+      filter: drop-shadow(0 8px 20px rgba(28, 6, 16, 0.45));
+    }
+    .conch-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      transition: opacity 0.3s ease;
+    }
+    .conch-hint.hidden { display: none; }
+    .conch-blessing-card {
+      margin-top: 10px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255, 226, 236, 0.18), rgba(96, 34, 62, 0.42));
+      border: 1px solid rgba(255, 222, 234, 0.52);
+      box-shadow: 0 0 24px rgba(255, 196, 218, 0.22);
+      font-size: 14px;
+      line-height: 1.75;
+      letter-spacing: 1.4px;
+      color: #fff8fa;
+      max-width: 100%;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      display: none;
+    }
+    .conch-blessing-card.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
     }
 
     .letter-foot {
@@ -1906,20 +1948,41 @@
             <div class="letter-text serif reveal d3" id="p4Body"></div>
           </div>
 
-          <div id="fortuneBox" class="fortune-box reveal d4" role="button" tabindex="0">
-            <div class="fortune-left">
-              <div class="fortune-tag" id="fortuneTag">2027 贝壳上上签 · 轻点开贝</div>
-              <div class="fortune-text serif" id="fortuneText">轻触珠光贝壳，拆开你的 2027 第一支上上签</div>
-            </div>
-            <div class="fortune-badge serif" id="fortuneBadge">
-              <svg width="24" height="21" viewBox="0 0 28 24">
-                <path d="M14,21 C7,21 3,15 3,10 C3,5.5 8,2.5 14,2.5 C20,2.5 25,5.5 25,10 C25,15 21,21 14,21 Z" fill="rgba(255,222,234,0.22)" stroke="#fbd4df" stroke-width="1.2" />
-                <line x1="14" y1="20" x2="14" y2="3" stroke="#fbd4df" stroke-width="0.8" opacity="0.72" />
-                <line x1="14" y1="20" x2="8.5" y2="5" stroke="#fbd4df" stroke-width="0.8" opacity="0.6" />
-                <line x1="14" y1="20" x2="19.5" y2="5" stroke="#fbd4df" stroke-width="0.8" opacity="0.6" />
-                <circle cx="14" cy="14" r="2.5" fill="#fff9fb" />
+          <div class="conch-stage reveal d4">
+            <div id="bigConchBtn" class="big-conch-btn" role="button" tabindex="0" title="点开大海螺查看隐藏祝福">
+              <div class="conch-halo"></div>
+              <svg class="big-conch-svg" viewBox="0 0 96 96" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bigConchGrad" x1="0.2" y1="0" x2="0.85" y2="1">
+                    <stop offset="0%" stop-color="#fff0f5" stop-opacity="0.92" />
+                    <stop offset="52%" stop-color="#ea9fb9" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#7c2f50" stop-opacity="0.82" />
+                  </linearGradient>
+                  <linearGradient id="conchLipGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#5d1d39" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#ffd8e6" stop-opacity="0.45" />
+                  </linearGradient>
+                  <radialGradient id="conchPearlGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+                    <stop offset="58%" stop-color="#ffdce9" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#ffdce9" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <!-- 优雅小巧的螺旋海螺主体 -->
+                <path d="M48,12 C53,16 58,21 60,26 C67,30 72,38 72,49 C72,66 59,80 46,84 C34,82 24,69 24,52 C24,40 30,31 37,26 C39,20 43,15 48,12 Z" fill="url(#bigConchGrad)" stroke="#ffe2ec" stroke-width="1.6" stroke-linejoin="round" />
+                <!-- 层叠螺塔纹路 -->
+                <path d="M41,21 Q48,24 55,21" fill="none" stroke="#fff6f9" stroke-width="1.2" stroke-linecap="round" opacity="0.82" />
+                <path d="M34,30 Q48,35 63,30" fill="none" stroke="#fff6f9" stroke-width="1.3" stroke-linecap="round" opacity="0.85" />
+                <path d="M27,42 Q47,48 69,41" fill="none" stroke="#fff6f9" stroke-width="1.4" stroke-linecap="round" opacity="0.86" />
+                <!-- 螺口柔光凹面 -->
+                <path d="M48,47 C60,47 67,54 66,64 C64,74 54,81 46,82 C44,71 43,58 48,47 Z" fill="url(#conchLipGrad)" stroke="#ffe0ec" stroke-width="1.1" opacity="0.9" />
+                <!-- 螺口内嵌珠光珍珠 -->
+                <circle cx="54" cy="63" r="11" fill="url(#conchPearlGlow)" />
+                <circle cx="54" cy="63" r="4.2" fill="#ffffff" />
               </svg>
             </div>
+            <div id="conchHint" class="conch-hint">轻点大海螺 · 听一句藏在里面的祝福</div>
+            <div id="conchBlessingCard" class="conch-blessing-card serif"></div>
           </div>
 
           <div class="letter-foot reveal d5">
@@ -2068,7 +2131,7 @@
 
   <script>
         /* ENCRYPTED_BUNDLE_START */
-    const LOCKED_PAYLOAD = {"v": 1, "salt": "TD/kwPbGRgXhO9PAaW0gNA==", "ct": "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", "mac": "917083118e7b7b1f30e5d730970dc7b42b93876c55bfd43b67eac99136595468"};
+    const LOCKED_PAYLOAD = {"v": 1, "salt": "Y3oJ06WdbFBDgc4RMOqKCg==", "ct": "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", "mac": "8f021b4266dd0797a61b657ccd97a7a235e885d78b45996658a4ea064c4a292b"};
     /* ENCRYPTED_BUNDLE_END */
 
     /* 纯 JS SHA-256（支持 HTTPS 与本地 file:// 双环境离线加解密） */
@@ -2204,7 +2267,7 @@
 
     let SNOWMAN_LINES = ["雪球砸到我啦", "元旦快乐"];
     let BLIND_VOUCHERS = [];
-    let FORTUNES = [];
+    let CONCH_BLESSING = "";
     let FLOATING_LINES = ["2027 元旦快乐"];
     let LANTERN_CHARS = ["27", "安", "喜", "顺", "愿"];
     let GLOBE_LINES = ["粉雪落下的时候，刚好想起你"];
@@ -2227,7 +2290,7 @@
       lanternReleased: false,
       userWish: "",
       snowmanHits: 0,
-      fortuneIdx: -1,
+      conchOpened: false,
       bestScore: 0,
       posterUrl: ""
     };
@@ -3420,7 +3483,7 @@
         p4Text: state.p4Text,
         snowmanLines: SNOWMAN_LINES,
         vouchers: BLIND_VOUCHERS,
-        fortunes: FORTUNES,
+        conchBlessing: CONCH_BLESSING,
         floatingLines: FLOATING_LINES,
         lanternChars: LANTERN_CHARS,
         globeLines: GLOBE_LINES
@@ -3468,12 +3531,9 @@
       const sBtn = q("snowToggleBtn"); if (sBtn) sBtn.textContent = "❄ 飘雪";
       const gw = q("globeWhisper"); if (gw) gw.textContent = "轻点水晶球，看粉雪与蝴蝶起舞";
       const sb = q("snowmanBubble"); if (sb) { sb.classList.remove("show"); sb.textContent = "点我或者扔个雪球试试"; }
-      const ft = q("fortuneTag"); if (ft) ft.textContent = "2027 贝壳上上签 · 轻点开贝";
-      const fxTxt = q("fortuneText"); if (fxTxt) fxTxt.textContent = "轻触珠光贝壳，拆开你的 2027 第一支上上签";
-      const fb = q("fortuneBadge");
-      if (fb) {
-        fb.innerHTML = `<svg width="24" height="21" viewBox="0 0 28 24"><path d="M14,21 C7,21 3,15 3,10 C3,5.5 8,2.5 14,2.5 C20,2.5 25,5.5 25,10 C25,15 21,21 14,21 Z" fill="rgba(255,222,234,0.22)" stroke="#fbd4df" stroke-width="1.2" /><line x1="14" y1="20" x2="14" y2="3" stroke="#fbd4df" stroke-width="0.8" opacity="0.72" /><line x1="14" y1="20" x2="8.5" y2="5" stroke="#fbd4df" stroke-width="0.8" opacity="0.6" /><line x1="14" y1="20" x2="19.5" y2="5" stroke="#fbd4df" stroke-width="0.8" opacity="0.6" /><circle cx="14" cy="14" r="2.5" fill="#fff9fb" /></svg>`;
-      }
+      const bcBtn = q("bigConchBtn"); if (bcBtn) bcBtn.classList.remove("opened");
+      const ch = q("conchHint"); if (ch) ch.classList.remove("hidden");
+      const cbc = q("conchBlessingCard"); if (cbc) { cbc.classList.remove("show"); cbc.removeAttribute("style"); cbc.textContent = ""; }
       const uwi = q("userWishInput"); if (uwi) uwi.textContent = "";
       const wl = q("wishLen"); if (wl) wl.textContent = "0 / 36";
       const hl = q("heroLantern"); if (hl) hl.classList.remove("flying");
@@ -3563,20 +3623,25 @@
 
       $("startGameBtn").addEventListener("click", e => { e.stopPropagation(); pearlGame.start(); });
 
-      $("fortuneBox").addEventListener("click", e => {
+      $("bigConchBtn").addEventListener("click", e => {
         e.stopPropagation();
-        const box = $("fortuneBox");
-        box.classList.remove("shaking"); void box.offsetWidth; box.classList.add("shaking");
-        audio.playChime();
-        state.fortuneIdx = (state.fortuneIdx + 1) % FORTUNES.length;
-        const lot = FORTUNES[state.fortuneIdx];
-        $("fortuneTag").textContent = lot.tag;
-        $("fortuneText").textContent = lot.text;
-        $("fortuneBadge").textContent = lot.badge;
-        const rect = box.getBoundingClientRect();
-        fx.burst(rect.left + rect.width * 0.5, rect.top, 22);
-        fx.spawnButterfly(rect.right - 34, rect.top + 22);
-        fx.spawnButterfly(rect.right - 46, rect.top + 18);
+        const conch = $("bigConchBtn");
+        const rect = conch.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.45;
+        audio.playNewYearBell();
+        fx.burst(cx, cy, 26);
+        fx.spawnButterfly(cx - 14, cy);
+        fx.spawnButterfly(cx + 14, cy - 6);
+        if (!state.conchOpened) {
+          state.conchOpened = true;
+          conch.classList.add("opened");
+          $("conchHint").classList.add("hidden");
+          const card = $("conchBlessingCard");
+          card.textContent = CONCH_BLESSING;
+          card.style.display = "block";
+          requestAnimationFrame(() => card.classList.add("show"));
+        }
       });
 
       // 第 7 页：亲手写愿望 → 跳转第 8 页放飞专属孔明灯
@@ -3684,7 +3749,7 @@
       });
 
       stage.addEventListener("click", e => {
-        if (e.target.closest("button, input, textarea, canvas, svg, .seal-wrap, .sub-link, .fortune-box, .lantern-wrap, .blind-card, .hero-lantern, .shell-cell, .globe-wrap")) return;
+        if (e.target.closest("button, input, textarea, canvas, svg, .seal-wrap, .sub-link, .big-conch-btn, .lantern-wrap, .blind-card, .hero-lantern, .shell-cell, .globe-wrap")) return;
         const x = e.clientX || window.innerWidth * 0.5;
         const y = e.clientY || window.innerHeight * 0.32;
         fx.burst(x, y, 22);
@@ -3736,7 +3801,7 @@
       state.p4Text = data.p4Text || "";
       if (Array.isArray(data.snowmanLines)) SNOWMAN_LINES = data.snowmanLines;
       if (Array.isArray(data.vouchers)) BLIND_VOUCHERS = data.vouchers;
-      if (Array.isArray(data.fortunes)) FORTUNES = data.fortunes;
+      if (data.conchBlessing) CONCH_BLESSING = data.conchBlessing;
       if (Array.isArray(data.floatingLines)) FLOATING_LINES = data.floatingLines;
       if (Array.isArray(data.lanternChars)) LANTERN_CHARS = data.lanternChars;
       if (Array.isArray(data.globeLines)) GLOBE_LINES = data.globeLines;
