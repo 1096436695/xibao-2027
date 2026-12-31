@@ -922,10 +922,38 @@
       min-height: 92px;
     }
     .blind-card.flipped { transform: rotateY(180deg); }
-    .blind-card.locked { opacity: 0.42; pointer-events: none; }
+    .blind-card.locked { pointer-events: none; }
+    .blind-card.missed { opacity: 0.46; pointer-events: none; }
+    .blind-card.missed .blind-back {
+      background: rgba(56, 20, 38, 0.54);
+      border-color: rgba(251, 212, 223, 0.22);
+      box-shadow: none;
+    }
     .blind-card.won .blind-back {
-      border-color: #fff2f6;
-      box-shadow: 0 0 26px rgba(255, 198, 220, 0.45);
+      border-color: #fff4f8;
+      box-shadow: 0 0 28px rgba(255, 198, 220, 0.52);
+    }
+    .blind-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .blind-card.won .blind-badge {
+      opacity: 1;
+      background: linear-gradient(135deg, #ffe3ec, #f2a6c0);
+      color: #421124;
+    }
+    .blind-card.missed .blind-badge {
+      opacity: 0.82;
+      background: rgba(255, 226, 236, 0.14);
+      color: rgba(255, 228, 238, 0.72);
     }
     .blind-face {
       position: absolute;
@@ -2732,6 +2760,7 @@
               <div class="blind-tap">点我抽奖</div>
             </div>
             <div class="blind-face blind-back">
+              <span class="blind-badge"></span>
               <div class="voucher-name serif">${item.name}</div>
               <div class="voucher-desc">${item.desc}</div>
             </div>
@@ -2741,18 +2770,26 @@
             if (this.picked) return;
             this.picked = true;
             card.classList.add("flipped", "won");
+            const wonBadge = card.querySelector(".blind-badge");
+            if (wonBadge) wonBadge.textContent = "已抽中";
+
+            let revealDelay = 520;
             cardEls.forEach(other => {
               if (other !== card) {
                 other.classList.add("locked");
-                const tapEl = other.querySelector(".blind-tap");
-                if (tapEl) tapEl.textContent = "已锁定";
+                setTimeout(() => {
+                  other.classList.add("flipped", "missed");
+                  const b = other.querySelector(".blind-badge");
+                  if (b) b.textContent = "未抽中";
+                }, revealDelay);
+                revealDelay += 110;
               }
             });
             $("blindCount").textContent = `✦ 恭喜抽中【${item.name}】· 截图找我兑现 ✦`;
             audio.playNewYearBell();
             const r = card.getBoundingClientRect();
             fx.heartBurst(r.left + r.width / 2, r.top + r.height / 2);
-            showToast(`恭喜抽中【${item.name}】，仅限 1 次，快截图兑现～`);
+            showToast(`恭喜抽中【${item.name}】，其他底牌已为你翻开～`);
           });
           cardEls.push(card);
           grid.appendChild(card);
