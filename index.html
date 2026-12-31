@@ -2160,6 +2160,7 @@
     </div>
   </div>
 
+  <audio id="bgmAudio" loop playsinline preload="auto" style="display:none;"></audio>
   <div id="toast"></div>
 
   <script>
@@ -2477,71 +2478,227 @@
       setTimeout(() => el.remove(), 1900);
     }
 
-    /* ==================== 轻柔冬夜音频引擎 ==================== */
+    /* ==================== 轻柔冬夜八音盒音频引擎（兼容 iOS 静音模式与微信） ==================== */
 
     const audio = {
       ctx: null,
-      timer: null,
-      idx: 0,
+      el: null,
+      wavUrl: "",
+      fallbackTimer: null,
+      fallbackIdx: 0,
+      userMuted: false,
       notes: [
         523.25, 0, 659.25, 783.99, 987.77, 0, 783.99, 659.25,
         587.33, 0, 659.25, 783.99, 659.25, 0, 523.25, 0
       ],
+      buildMusicBoxWav() {
+        const sr = 22050;
+        const beat = 0.6; // 100 BPM 柔和慢板
+        const totalBeats = 32; // 8 小节 × 4 拍 = 19.2 秒无缝循环
+        const totalSamples = Math.floor(sr * totalBeats * beat);
+        const buf = new Float32Array(totalSamples);
+
+        const addNote = (startBeat, freq, amp, durSec, brightness = 0.22) => {
+          if (!freq) return;
+          const startIdx = Math.floor(startBeat * beat * sr);
+          const len = Math.floor(durSec * sr);
+          const w1 = 2 * Math.PI * freq / sr;
+          const w2 = w1 * 2;
+          const w3 = w1 * 3;
+          const atk = Math.max(1, Math.floor(0.012 * sr));
+          for (let i = 0; i < len; i += 1) {
+            const t = i / sr;
+            const env = (i < atk ? i / atk : 1) * Math.exp(-t * (2.6 / Math.max(0.6, durSec * 0.7)));
+            const s = (
+              Math.sin(w1 * i)
+              + brightness * Math.sin(w2 * i) * Math.exp(-t * 3.8)
+              + (brightness * 0.35) * Math.sin(w3 * i) * Math.exp(-t * 6.5)
+            ) * env * amp;
+            const idx = (startIdx + i) % totalSamples;
+            buf[idx] += s;
+          }
+        };
+
+        // 8 小节温暖冬夜和弦进行：C - G/B - Am - Em - F - C/E - Dm7 - G7
+        const chords = [
+          { bass: 261.63, arp: [329.63, 392.00, 493.88, 392.00] },
+          { bass: 246.94, arp: [293.66, 392.00, 493.88, 392.00] },
+          { bass: 220.00, arp: [329.63, 392.00, 523.25, 392.00] },
+          { bass: 196.00, arp: [293.66, 392.00, 493.88, 392.00] },
+          { bass: 174.61, arp: [261.63, 329.63, 440.00, 329.63] },
+          { bass: 164.81, arp: [261.63, 392.00, 523.25, 392.00] },
+          { bass: 146.83, arp: [261.63, 349.23, 440.00, 349.23] },
+          { bass: 196.00, arp: [293.66, 392.00, 493.88, 440.00] }
+        ];
+
+        chords.forEach((ch, m) => {
+          const b0 = m * 4;
+          addNote(b0, ch.bass, 0.24, 2.3, 0.12);
+          ch.arp.forEach((f, k) => addNote(b0 + k, f, 0.14, 1.35, 0.16));
+        });
+
+        // 晶莹雪夜八音盒主旋律（高音清亮，手机扬声器也清晰温柔）
+        const melody = [
+          [0.0, 659.25, 1.5], [1.0, 783.99, 1.4], [2.0, 1046.50, 2.0], [3.5, 987.77, 1.0],
+          [4.0, 783.99, 1.8], [6.0, 659.25, 1.5], [7.0, 783.99, 1.3],
+          [8.0, 880.00, 1.7], [9.5, 783.99, 1.1], [10.0, 659.25, 1.6], [11.0, 523.25, 1.4],
+          [12.0, 587.33, 2.1], [14.0, 659.25, 1.4], [15.0, 783.99, 1.3],
+          [16.0, 880.00, 1.6], [17.0, 1046.50, 1.8], [18.5, 987.77, 1.1], [19.0, 880.00, 1.3],
+          [20.0, 783.99, 1.9], [22.0, 659.25, 1.5], [23.0, 523.25, 1.4],
+          [24.0, 587.33, 1.5], [25.0, 659.25, 1.4], [26.0, 783.99, 1.8], [27.5, 659.25, 1.1],
+          [28.0, 587.33, 2.0], [30.0, 523.25, 2.2]
+        ];
+        melody.forEach(([b, f, d]) => addNote(b, f, 0.34, d, 0.32));
+
+        let peak = 0;
+        for (let i = 0; i < totalSamples; i += 1) {
+          const a = Math.abs(buf[i]);
+          if (a > peak) peak = a;
+        }
+        const scale = peak > 0 ? 0.78 / peak : 1;
+
+        const dataSize = totalSamples * 2;
+        const wav = new ArrayBuffer(44 + dataSize);
+        const dv = new DataView(wav);
+        const writeStr = (off, str) => { for (let i = 0; i < str.length; i += 1) dv.setUint8(off + i, str.charCodeAt(i)); };
+        writeStr(0, "RIFF");
+        dv.setUint32(4, 36 + dataSize, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        dv.setUint32(16, 16, true);
+        dv.setUint16(20, 1, true);
+        dv.setUint16(22, 1, true);
+        dv.setUint32(24, sr, true);
+        dv.setUint32(28, sr * 2, true);
+        dv.setUint16(32, 2, true);
+        dv.setUint16(34, 16, true);
+        writeStr(36, "data");
+        dv.setUint32(40, dataSize, true);
+        for (let i = 0; i < totalSamples; i += 1) {
+          const v = Math.max(-1, Math.min(1, buf[i] * scale));
+          dv.setInt16(44 + i * 2, Math.round(v * 32767), true);
+        }
+        return URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
+      },
+      init() {
+        try {
+          if (navigator.audioSession) navigator.audioSession.type = "playback";
+        } catch (e) {}
+        this.el = $("bgmAudio");
+        if (this.el && !this.wavUrl) {
+          try {
+            this.wavUrl = this.buildMusicBoxWav();
+            this.el.src = this.wavUrl;
+            this.el.volume = 0.88;
+            this.el.load();
+          } catch (e) {}
+        }
+        // 微信内置浏览器自动音频通道就绪回调
+        document.addEventListener("WeixinJSBridgeReady", () => {
+          if (state.unlocked && !this.userMuted && !state.musicPlaying) this.start();
+        }, false);
+      },
       ensure() {
+        try {
+          if (navigator.audioSession) navigator.audioSession.type = "playback";
+        } catch (e) {}
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         if (!this.ctx) this.ctx = new AC();
-        if (this.ctx.state === "suspended") this.ctx.resume();
+        if (this.ctx.state === "suspended") {
+          try { this.ctx.resume(); } catch (e) {}
+        }
         return this.ctx;
       },
-      playTone(freq, vol = 0.04, dur = 1.8) {
+      playTone(freq, vol = 0.18, dur = 1.6) {
         const ctx = this.ensure();
         if (!ctx || !freq) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const lp = ctx.createBiquadFilter();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        lp.type = "lowpass";
-        lp.frequency.setValueAtTime(1600, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(vol, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(lp); lp.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + dur + 0.05);
+        const fire = () => {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const lp = ctx.createBiquadFilter();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(2200, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(lp); lp.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + dur + 0.05);
+        };
+        if (ctx.state === "suspended" && ctx.resume) {
+          ctx.resume().then(fire).catch(() => {});
+        } else {
+          fire();
+        }
       },
       playNewYearBell() {
-        this.playTone(261.63, 0.055, 2.8);
-        this.playTone(523.25, 0.032, 2.2);
-        this.playTone(783.99, 0.018, 1.5);
+        this.playTone(261.63, 0.24, 2.6);
+        this.playTone(523.25, 0.16, 2.0);
+        this.playTone(783.99, 0.1, 1.4);
       },
       playChime() {
-        this.playTone(1046.5, 0.028, 0.85);
-        setTimeout(() => this.playTone(1318.5, 0.025, 1.0), 90);
+        this.playTone(1046.5, 0.15, 0.8);
+        setTimeout(() => this.playTone(1318.5, 0.13, 0.95), 90);
       },
       playPop(good = true) {
-        this.playTone(good ? 880 : 280, 0.025, 0.35);
+        this.playTone(good ? 880 : 280, 0.15, 0.35);
       },
-      start() {
-        if (!this.ensure() || this.timer) return;
-        state.musicPlaying = true;
-        $("musicBtn").classList.add("music-on");
+      startFallbackLoop() {
+        if (this.fallbackTimer || !this.ensure()) return;
         const step = () => {
-          this.playTone(this.notes[this.idx % this.notes.length]);
-          this.idx += 1;
+          this.playTone(this.notes[this.fallbackIdx % this.notes.length], 0.18, 1.6);
+          this.fallbackIdx += 1;
         };
         step();
-        this.timer = setInterval(step, 680);
+        this.fallbackTimer = setInterval(step, 680);
       },
-      stop() {
-        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+      start() {
+        this.userMuted = false;
+        this.ensure();
+        if (!this.el) this.init();
+        if (this.el && this.wavUrl) {
+          const p = this.el.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              if (this.fallbackTimer) { clearInterval(this.fallbackTimer); this.fallbackTimer = null; }
+              state.musicPlaying = true;
+              $("musicBtn").classList.add("music-on");
+            }).catch(() => {
+              // 若浏览器限制了首次播放，回退 Web Audio 并在下次轻触自动接管
+              this.startFallbackLoop();
+              state.musicPlaying = true;
+              $("musicBtn").classList.add("music-on");
+            });
+          } else {
+            state.musicPlaying = true;
+            $("musicBtn").classList.add("music-on");
+          }
+          return;
+        }
+        this.startFallbackLoop();
+        state.musicPlaying = true;
+        $("musicBtn").classList.add("music-on");
+      },
+      stop(byUser = false) {
+        if (byUser) this.userMuted = true;
+        if (this.el) {
+          try { this.el.pause(); } catch (e) {}
+        }
+        if (this.fallbackTimer) { clearInterval(this.fallbackTimer); this.fallbackTimer = null; }
         state.musicPlaying = false;
         $("musicBtn").classList.remove("music-on");
       },
       toggle() {
-        if (state.musicPlaying) this.stop();
-        else this.start();
+        if (state.musicPlaying) {
+          this.stop(true);
+          showToast("已暂停背景音乐");
+        } else {
+          this.start();
+          showToast("已开启冬夜八音盒 ♪");
+        }
       }
     };
 
@@ -3995,8 +4152,19 @@
       });
 
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden && state.musicPlaying) audio.stop();
+        if (document.hidden) {
+          if (state.musicPlaying) audio.stop(false);
+        } else if (state.unlocked && !audio.userMuted && !state.musicPlaying) {
+          audio.start();
+        }
       });
+
+      // 任意首次触屏若尚未响起且用户未手动静音，自动拉起 HTML5 音频
+      document.addEventListener("touchend", () => {
+        if (state.unlocked && !audio.userMuted && audio.el && audio.el.paused) {
+          audio.start();
+        }
+      }, { passive: true });
     }
 
     function applyUnlockedData(data, pass) {
@@ -4038,6 +4206,7 @@
       }
       err.textContent = "";
       applyUnlockedData(decrypted, raw.toLowerCase());
+      audio.start();
       audio.playChime();
       fx.burst(window.innerWidth * 0.5, window.innerHeight * 0.42, 28);
       fx.spawnButterfly(window.innerWidth * 0.44, window.innerHeight * 0.46);
@@ -4052,6 +4221,7 @@
       if (e.key === "Enter") attemptUnlock();
     });
 
+    audio.init();
     snowGlobe.init();
     sheepGame.init();
     bindEvents();
