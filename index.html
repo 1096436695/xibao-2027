@@ -478,29 +478,89 @@
       color: rgba(255, 245, 248, 0.92);
       white-space: pre-wrap;
     }
-    .snowpad-shell {
+    /* 粉雪贝壳水晶球 */
+    .globe-stage {
       margin-top: auto;
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(251, 212, 223, 0.32);
-      background: linear-gradient(180deg, rgba(255, 234, 242, 0.18) 0%, rgba(255, 244, 248, 0.28) 100%);
-      box-shadow: inset 0 10px 26px rgba(48, 16, 30, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 4px;
     }
-    #snowPad { display: block; width: 100%; height: 158px; touch-action: none; cursor: crosshair; }
-    .snowpad-watermark {
+    .globe-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .globe-wrap.shaking {
+      animation: globeShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    @keyframes globeShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      18% { transform: rotate(-11deg) scale(1.03); }
+      38% { transform: rotate(10deg) scale(1.03); }
+      58% { transform: rotate(-7deg) scale(1.01); }
+      78% { transform: rotate(5deg); }
+    }
+    .globe-dome {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 36% 26%, rgba(255, 232, 242, 0.28) 0%, rgba(114, 42, 74, 0.38) 56%, rgba(42, 14, 28, 0.72) 100%);
+      border: 1.5px solid rgba(255, 224, 236, 0.56);
+      box-shadow:
+        0 14px 36px rgba(24, 6, 15, 0.48),
+        inset 0 0 24px rgba(255, 212, 228, 0.26),
+        inset -10px -14px 24px rgba(32, 8, 20, 0.36);
+    }
+    .globe-dome::before {
+      content: "";
       position: absolute;
-      inset: 0;
+      top: 12px;
+      left: 22px;
+      width: 44px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+      transform: rotate(-28deg);
+      pointer-events: none;
+      z-index: 3;
+    }
+    #globeCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .globe-base {
+      margin-top: -12px;
+      z-index: 2;
+      width: 112px;
+      height: 26px;
+      border-radius: 10px 10px 16px 16px;
+      background: linear-gradient(180deg, #f3c4d4 0%, #b56484 55%, #6e2d48 100%);
+      border: 1px solid rgba(255, 232, 240, 0.55);
+      box-shadow: 0 8px 18px rgba(20, 5, 13, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
-      font-size: 12px;
+      font-size: 9.5px;
       letter-spacing: 2px;
-      color: rgba(255, 244, 248, 0.5);
-      transition: opacity 0.35s ease;
+      color: #fff6f9;
+      font-family: Georgia, serif;
     }
-    .snowpad-watermark.faded { opacity: 0; }
+    .globe-whisper {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      color: var(--champagne);
+      text-align: center;
+    }
     .snowpad-tools { margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .mini-chip {
       padding: 6px 13px;
@@ -1589,13 +1649,17 @@
 
           <div class="minimal-lines serif reveal d3" id="p2Lines"></div>
 
-          <div class="snowpad-shell reveal d4">
-            <canvas id="snowPad"></canvas>
-            <div id="snowWatermark" class="snowpad-watermark">在雪地上划一下，写字或画颗心</div>
+          <div class="globe-stage reveal d4">
+            <div id="snowGlobe" class="globe-wrap" role="button" tabindex="0" title="摇一摇水晶球">
+              <div class="globe-dome">
+                <canvas id="globeCanvas"></canvas>
+              </div>
+              <div class="globe-base">2027 · SNOW</div>
+            </div>
+            <div id="globeWhisper" class="globe-whisper serif">轻点水晶球，看粉雪与蝴蝶起舞</div>
           </div>
           <div class="snowpad-tools reveal d5">
-            <button id="footprintsBtn" class="mini-chip" type="button">踩一串双人脚印</button>
-            <button id="clearSnowBtn" class="mini-chip" type="button">重铺新雪</button>
+            <button id="shakeGlobeBtn" class="mini-chip" type="button">✦ 摇一摇水晶球</button>
           </div>
         </div>
       </section>
@@ -1856,7 +1920,7 @@
 
   <script>
         /* ENCRYPTED_BUNDLE_START */
-    const LOCKED_PAYLOAD = {"v": 1, "salt": "qFlndnvN7d0I2LWOB0Clbw==", "ct": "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", "mac": "982f11f1372e87bc89129a4930a90390eda3a1f6b54e8ffe4b228ce3f746d7e5"};
+    const LOCKED_PAYLOAD = {"v": 1, "salt": "TD/kwPbGRgXhO9PAaW0gNA==", "ct": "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", "mac": "917083118e7b7b1f30e5d730970dc7b42b93876c55bfd43b67eac99136595468"};
     /* ENCRYPTED_BUNDLE_END */
 
     /* 纯 JS SHA-256（支持 HTTPS 与本地 file:// 双环境离线加解密） */
@@ -1995,6 +2059,7 @@
     let FORTUNES = [];
     let FLOATING_LINES = ["2027 元旦快乐"];
     let LANTERN_CHARS = ["27", "安", "喜", "顺", "愿"];
+    let GLOBE_LINES = ["粉雪落下的时候，刚好想起你"];
 
     const state = {
       toName: "",
@@ -2226,143 +2291,150 @@
       }
     };
 
-    /* ==================== 第 2 页：互动雪地画板 & 双人脚印 ==================== */
+    /* ==================== 第 2 页：粉雪贝壳水晶球 ==================== */
 
-    const snowPad = {
+    const snowGlobe = {
       canvas: null,
       ctx: null,
-      w: 0,
-      h: 0,
-      drawing: false,
-      lastX: 0,
-      lastY: 0,
-      footprintTimer: null,
+      size: 156,
+      flakes: [],
+      butterflies: [],
+      swirl: 0,
+      lineIdx: 0,
       init() {
-        this.canvas = $("snowPad");
+        this.canvas = $("globeCanvas");
         this.ctx = this.canvas.getContext("2d");
-        this.resize();
-        window.addEventListener("resize", () => this.resize());
-
-        const getPos = e => {
-          const rect = this.canvas.getBoundingClientRect();
-          const pt = (e.touches && e.touches[0]) ? e.touches[0] : e;
-          return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
-        };
-        const start = e => {
-          e.stopPropagation();
-          if (e.cancelable) e.preventDefault();
-          this.resizeIfEmpty();
-          this.drawing = true;
-          const p = getPos(e);
-          this.lastX = p.x; this.lastY = p.y;
-          $("snowWatermark").classList.add("faded");
-          this.drawSnowMark(p.x, p.y, p.x + 0.5, p.y + 0.5);
-        };
-        const move = e => {
-          if (!this.drawing) return;
-          e.stopPropagation();
-          if (e.cancelable) e.preventDefault();
-          const p = getPos(e);
-          this.drawSnowMark(this.lastX, this.lastY, p.x, p.y);
-          this.lastX = p.x; this.lastY = p.y;
-        };
-        const end = e => {
-          if (!this.drawing) return;
-          e.stopPropagation();
-          this.drawing = false;
-        };
-
-        this.canvas.addEventListener("touchstart", start, { passive: false });
-        this.canvas.addEventListener("touchmove", move, { passive: false });
-        this.canvas.addEventListener("touchend", end, { passive: true });
-        this.canvas.addEventListener("mousedown", start);
-        window.addEventListener("mousemove", move);
-        window.addEventListener("mouseup", end);
-      },
-      resizeIfEmpty() { if (!this.w || !this.h) this.resize(); },
-      resize() {
-        const rect = this.canvas.getBoundingClientRect();
-        const w = Math.max(240, Math.floor(rect.width || 310));
-        const h = Math.max(140, Math.floor(rect.height || 158));
         const dpr = Math.min(window.devicePixelRatio || 2, 2);
-        this.w = w; this.h = h;
-        this.canvas.width = w * dpr;
-        this.canvas.height = h * dpr;
+        this.canvas.width = this.size * dpr;
+        this.canvas.height = this.size * dpr;
         this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        this.paintFreshSnow();
+
+        this.flakes = Array.from({ length: 48 }, () => ({
+          x: Math.random() * this.size,
+          y: Math.random() * this.size,
+          r: 0.9 + Math.random() * 2.1,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: 0.25 + Math.random() * 0.55,
+          alpha: 0.35 + Math.random() * 0.55,
+          pink: Math.random() > 0.65
+        }));
+
+        this.butterflies = [
+          { angle: 0.5, rad: 34, speed: 0.022, yBase: 64, flap: 0 },
+          { angle: 3.6, rad: 26, speed: -0.026, yBase: 76, flap: 1.4 }
+        ];
+        this.loop();
       },
-      paintFreshSnow() {
-        const ctx = this.ctx;
-        ctx.clearRect(0, 0, this.w, this.h);
-        for (let i = 0; i < 65; i += 1) {
-          ctx.fillStyle = `rgba(255, 245, 250, ${(0.08 + Math.random() * 0.22).toFixed(2)})`;
-          ctx.beginPath();
-          ctx.arc(Math.random() * this.w, Math.random() * this.h, 0.8 + Math.random() * 1.4, 0, Math.PI * 2);
-          ctx.fill();
+      shake() {
+        const wrap = $("snowGlobe");
+        wrap.classList.remove("shaking");
+        void wrap.offsetWidth;
+        wrap.classList.add("shaking");
+
+        this.swirl = 1;
+        this.flakes.forEach(f => {
+          const ang = Math.random() * Math.PI * 2;
+          const sp = 2.4 + Math.random() * 3.8;
+          f.vx = Math.cos(ang) * sp;
+          f.vy = Math.sin(ang) * sp - 1.5;
+        });
+
+        audio.playChime();
+        setTimeout(() => audio.playTone(1567.98, 0.022, 0.9), 150);
+
+        const rect = wrap.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + 48;
+        fx.burst(cx, cy, 20);
+        fx.spawnButterfly(cx, cy);
+
+        if (GLOBE_LINES.length) {
+          $("globeWhisper").textContent = GLOBE_LINES[this.lineIdx % GLOBE_LINES.length];
+          this.lineIdx += 1;
         }
-        $("snowWatermark").classList.remove("faded");
       },
-      drawSnowMark(x1, y1, x2, y2) {
-        const ctx = this.ctx;
+      drawInside(ctx) {
+        const s = this.size;
+        // 底部迷你粉雪丘
+        const hillGrad = ctx.createLinearGradient(0, s - 44, 0, s);
+        hillGrad.addColorStop(0, "rgba(255, 236, 244, 0.85)");
+        hillGrad.addColorStop(1, "rgba(218, 152, 178, 0.92)");
+        ctx.fillStyle = hillGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, s - 28);
+        ctx.quadraticCurveTo(s * 0.35, s - 46, s * 0.65, s - 32);
+        ctx.quadraticCurveTo(s * 0.86, s - 24, s, s - 34);
+        ctx.lineTo(s, s); ctx.lineTo(0, s); ctx.closePath();
+        ctx.fill();
+
+        // 球内迷你珠光贝壳与发光珍珠
         ctx.save();
-        ctx.lineCap = "round"; ctx.lineJoin = "round";
-        ctx.strokeStyle = "rgba(74, 22, 46, 0.42)";
-        ctx.lineWidth = 7.5;
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-        ctx.strokeStyle = "rgba(255, 220, 232, 0.65)";
-        ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.moveTo(x1, y1 + 1.2); ctx.lineTo(x2, y2 + 1.2); ctx.stroke();
+        ctx.translate(s * 0.5, s - 38);
+        const glow = ctx.createRadialGradient(0, -6, 1, 0, -6, 26);
+        glow.addColorStop(0, "rgba(255, 224, 236, 0.65)");
+        glow.addColorStop(1, "rgba(255, 224, 236, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(0, -6, 26, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = "rgba(255, 226, 238, 0.58)";
+        ctx.strokeStyle = "#fff5f9";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 17, Math.PI, 0);
+        ctx.lineTo(0, 8);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // 贝壳纹路
+        ctx.strokeStyle = "rgba(182, 88, 124, 0.45)";
+        ctx.lineWidth = 0.8;
+        [-10, -4, 4, 10].forEach(dx => {
+          ctx.beginPath(); ctx.moveTo(0, 7); ctx.lineTo(dx, -13); ctx.stroke();
+        });
+        // 珍珠
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowColor = "#ffe2ec";
+        ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.arc(0, -5, 4.2, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
-      },
-      walkFootprints() {
-        this.resizeIfEmpty();
-        if (this.footprintTimer) clearInterval(this.footprintTimer);
-        this.paintFreshSnow();
-        $("snowWatermark").classList.add("faded");
-        let step = 0;
-        const maxSteps = 7;
-        const ctx = this.ctx;
-        const drawShoe = (x, y, ang, scale) => {
+
+        // 球内两只环绕飞舞的小蝴蝶
+        this.butterflies.forEach(b => {
+          b.angle += b.speed * (1 + this.swirl * 2.2);
+          b.flap += 0.22;
+          const bx = s * 0.5 + Math.cos(b.angle) * b.rad;
+          const by = b.yBase + Math.sin(b.angle * 1.4) * 14;
+          const ws = 0.3 + 0.7 * Math.abs(Math.cos(b.flap));
           ctx.save();
-          ctx.translate(x, y); ctx.rotate(ang);
-          ctx.fillStyle = "rgba(74, 22, 46, 0.44)";
-          ctx.strokeStyle = "rgba(251, 212, 223, 0.48)";
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.ellipse(0, -3 * scale, 4.2 * scale, 6.2 * scale, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.ellipse(0, 5.2 * scale, 3 * scale, 3.2 * scale, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.translate(bx, by);
+          ctx.fillStyle = "rgba(255, 222, 236, 0.9)";
+          ctx.beginPath(); ctx.ellipse(-3.5 * ws, -1.5, 4.5 * ws, 2.8, -0.3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(3.5 * ws, -1.5, 4.5 * ws, 2.8, 0.3, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
-        };
-        this.footprintTimer = setInterval(() => {
-          const t = (step + 0.6) / (maxSteps + 0.6);
-          const x = 28 + t * (this.w - 76);
-          const baseY = this.h * 0.62 - Math.sin(t * Math.PI) * 18;
-          const off = step % 2 === 0 ? -5 : 5;
-          drawShoe(x, baseY - 18 + off, Math.PI * 0.46, 1.05);
-          drawShoe(x + 8, baseY + 14 - off, Math.PI * 0.46, 0.85);
-          step += 1;
-          if (step >= maxSteps) {
-            clearInterval(this.footprintTimer);
-            this.footprintTimer = null;
-            // 雪地终点画一枚小贝壳与暖粉爱心
-            const sx = 32, sy = this.h - 24;
-            ctx.save();
-            ctx.strokeStyle = "rgba(251, 212, 223, 0.65)";
-            ctx.fillStyle = "rgba(255, 226, 236, 0.24)";
-            ctx.lineWidth = 1.1;
-            ctx.beginPath();
-            ctx.arc(sx, sy, 8, Math.PI, 0);
-            ctx.lineTo(sx, sy + 5);
-            ctx.closePath();
-            ctx.fill(); ctx.stroke();
-            ctx.fillStyle = "#fbd4df";
-            ctx.font = "18px Georgia, serif";
-            ctx.textAlign = "center"; ctx.textBaseline = "middle";
-            ctx.fillText("♥", this.w - 30, this.h * 0.5);
-            ctx.restore();
-            const r = this.canvas.getBoundingClientRect();
-            fx.spawnButterfly(r.left + r.width * 0.72, r.top + r.height * 0.5);
-          }
-        }, 190);
+        });
+      },
+      loop() {
+        const ctx = this.ctx;
+        const s = this.size;
+        ctx.clearRect(0, 0, s, s);
+        this.swirl *= 0.97;
+        this.drawInside(ctx);
+
+        for (let i = 0; i < this.flakes.length; i += 1) {
+          const f = this.flakes[i];
+          f.x += f.vx + Math.sin(f.y * 0.05) * 0.25;
+          f.y += f.vy;
+          f.vx *= 0.975;
+          f.vy = f.vy * 0.97 + 0.015;
+          if (f.y > s - 16) { f.y = 8; f.x = 18 + Math.random() * (s - 36); f.vy = 0.3 + Math.random() * 0.4; }
+          if (f.x < 8) { f.x = 8; f.vx = Math.abs(f.vx); }
+          if (f.x > s - 8) { f.x = s - 8; f.vx = -Math.abs(f.vx); }
+          ctx.fillStyle = f.pink
+            ? `rgba(255, 206, 226, ${f.alpha.toFixed(2)})`
+            : `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        }
+        requestAnimationFrame(() => this.loop());
       }
     };
 
@@ -2989,7 +3061,7 @@
 
       if (target === 1) {
         fx.spawnMeteor();
-        setTimeout(() => snowPad.resizeIfEmpty(), 120);
+        setTimeout(() => snowGlobe.shake(), 260);
       } else if (target === 2) {
         $("snowmanBubble").classList.add("show");
       } else if (target === 5) {
@@ -3185,7 +3257,8 @@
         vouchers: BLIND_VOUCHERS,
         fortunes: FORTUNES,
         floatingLines: FLOATING_LINES,
-        lanternChars: LANTERN_CHARS
+        lanternChars: LANTERN_CHARS,
+        globeLines: GLOBE_LINES
       }, state.activePasscode || "2027");
       const cfgBlock = `/* ENCRYPTED_BUNDLE_START */\n    const LOCKED_PAYLOAD = ${JSON.stringify(freshBundle)};\n    /* ENCRYPTED_BUNDLE_END */`;
 
@@ -3224,7 +3297,7 @@
       const img = q("posterImg"); if (img) img.removeAttribute("src");
       const mBtn = q("musicBtn"); if (mBtn) mBtn.classList.remove("music-on");
       const sBtn = q("snowToggleBtn"); if (sBtn) sBtn.textContent = "❄ 飘雪";
-      const sw = q("snowWatermark"); if (sw) sw.classList.remove("faded");
+      const gw = q("globeWhisper"); if (gw) gw.textContent = "轻点水晶球，看粉雪与蝴蝶起舞";
       const sb = q("snowmanBubble"); if (sb) { sb.classList.remove("show"); sb.textContent = "点我或者扔个雪球试试"; }
       const ft = q("fortuneTag"); if (ft) ft.textContent = "2027 贝壳上上签 · 轻点开贝";
       const fxTxt = q("fortuneText"); if (fxTxt) fxTxt.textContent = "轻触珠光贝壳，拆开你的 2027 第一支上上签";
@@ -3294,8 +3367,8 @@
         goToPage(1);
       });
 
-      $("footprintsBtn").addEventListener("click", e => { e.stopPropagation(); snowPad.walkFootprints(); audio.playChime(); });
-      $("clearSnowBtn").addEventListener("click", e => { e.stopPropagation(); snowPad.paintFreshSnow(); showToast("已为你重铺一片新雪"); });
+      $("snowGlobe").addEventListener("click", e => { e.stopPropagation(); snowGlobe.shake(); });
+      $("shakeGlobeBtn").addEventListener("click", e => { e.stopPropagation(); snowGlobe.shake(); });
 
       const triggerSnowball = e => {
         e.stopPropagation();
@@ -3442,7 +3515,7 @@
       });
 
       stage.addEventListener("click", e => {
-        if (e.target.closest("button, input, textarea, canvas, svg, .seal-wrap, .sub-link, .fortune-box, .lantern-wrap, .blind-card, .hero-lantern, .shell-cell")) return;
+        if (e.target.closest("button, input, textarea, canvas, svg, .seal-wrap, .sub-link, .fortune-box, .lantern-wrap, .blind-card, .hero-lantern, .shell-cell, .globe-wrap")) return;
         const x = e.clientX || window.innerWidth * 0.5;
         const y = e.clientY || window.innerHeight * 0.32;
         fx.burst(x, y, 22);
@@ -3497,6 +3570,7 @@
       if (Array.isArray(data.fortunes)) FORTUNES = data.fortunes;
       if (Array.isArray(data.floatingLines)) FLOATING_LINES = data.floatingLines;
       if (Array.isArray(data.lanternChars)) LANTERN_CHARS = data.lanternChars;
+      if (Array.isArray(data.globeLines)) GLOBE_LINES = data.globeLines;
       state.unlocked = true;
       state.activePasscode = pass;
       loadInitialConfig();
@@ -3535,7 +3609,7 @@
       if (e.key === "Enter") attemptUnlock();
     });
 
-    snowPad.init();
+    snowGlobe.init();
     pearlGame.init();
     bindEvents();
     fx.init();
