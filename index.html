@@ -636,12 +636,12 @@
       justify-content: space-between;
       padding: 8px 14px;
       border-radius: 12px;
-      background: rgba(255, 226, 236, 0.08);
-      border: 1px solid rgba(251, 212, 223, 0.24);
+      background: rgba(255, 226, 236, 0.1);
+      border: 1px solid rgba(251, 212, 223, 0.28);
       font-size: 12px;
       color: var(--champagne);
       letter-spacing: 1px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .game-hud strong {
       font-family: Georgia, serif;
@@ -650,15 +650,31 @@
       margin-left: 4px;
     }
 
+    .game-timer-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 224, 236, 0.14);
+      overflow: hidden;
+      margin-bottom: 9px;
+    }
+    .game-timer-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffe2ec 0%, #f59bb9 60%, #fbe0a2 100%);
+      transition: width 0.35s linear;
+    }
+
     .game-shell {
       position: relative;
       flex: 1;
-      min-height: 276px;
-      border-radius: 16px;
+      min-height: 282px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(251, 212, 223, 0.28);
-      background: linear-gradient(180deg, rgba(44, 15, 30, 0.48) 0%, rgba(92, 34, 62, 0.42) 100%);
-      padding: 12px;
+      border: 1px solid rgba(251, 212, 223, 0.34);
+      background: radial-gradient(circle at 50% 28%, rgba(124, 46, 82, 0.45) 0%, rgba(44, 15, 30, 0.62) 100%);
+      padding: 11px;
       display: flex;
       flex-direction: column;
     }
@@ -674,8 +690,8 @@
     .shell-cell {
       position: relative;
       border-radius: 14px;
-      background: rgba(255, 230, 240, 0.06);
-      border: 1px solid rgba(251, 212, 223, 0.18);
+      background: linear-gradient(155deg, rgba(255, 230, 240, 0.11), rgba(68, 22, 44, 0.34));
+      border: 1px solid rgba(251, 212, 223, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -685,15 +701,15 @@
     .shell-cell:active { transform: scale(0.94); }
 
     .shell-cell.open {
-      background: radial-gradient(circle at 50% 45%, rgba(255, 220, 234, 0.28) 0%, rgba(90, 32, 60, 0.36) 100%);
-      border-color: rgba(255, 224, 236, 0.65);
-      box-shadow: 0 0 18px rgba(255, 198, 220, 0.28);
+      background: radial-gradient(circle at 50% 45%, rgba(255, 220, 234, 0.32) 0%, rgba(96, 34, 64, 0.4) 100%);
+      border-color: rgba(255, 228, 240, 0.72);
+      box-shadow: 0 0 20px rgba(255, 198, 220, 0.32);
     }
 
     .shell-art {
       width: 52px;
       height: 46px;
-      opacity: 0.72;
+      opacity: 0.88;
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
     }
     .shell-cell.open .shell-art {
@@ -776,39 +792,104 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px;
-      background: rgba(36, 12, 24, 0.76);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      padding: 16px 14px;
+      background: radial-gradient(circle at 50% 24%, rgba(86, 30, 56, 0.88) 0%, rgba(34, 11, 23, 0.92) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       transition: opacity 0.25s ease;
       z-index: 5;
     }
     .game-overlay.hidden { display: none; }
 
-    .game-ov-title { font-size: 18px; letter-spacing: 2.5px; color: var(--champagne); }
-    .game-ov-desc { margin-top: 8px; font-size: 12.5px; line-height: 1.75; color: var(--muted); }
+    .game-ov-card {
+      width: 100%;
+      max-width: 288px;
+      border-radius: 18px;
+      padding: 16px 14px 15px;
+      background: linear-gradient(160deg, rgba(255, 228, 238, 0.14), rgba(54, 18, 36, 0.56));
+      border: 1px solid rgba(251, 212, 223, 0.34);
+      box-shadow: 0 16px 36px rgba(18, 4, 12, 0.42), inset 0 1px 0 rgba(255, 240, 246, 0.16);
+    }
+    .game-ov-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 224, 236, 0.14);
+      border: 1px solid rgba(251, 212, 223, 0.4);
+      margin-bottom: 8px;
+    }
+    .game-ov-title { font-size: 17px; letter-spacing: 2.5px; color: #fff6f9; }
+    .game-ov-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      letter-spacing: 1.2px;
+      color: var(--champagne);
+      background: rgba(255, 224, 236, 0.1);
+      border: 1px solid rgba(251, 212, 223, 0.24);
+    }
+    .rule-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      text-align: left;
+    }
+    .rule-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 11px;
+      background: rgba(255, 234, 242, 0.08);
+      border: 1px solid rgba(251, 212, 223, 0.2);
+    }
+    .rule-orb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .rule-orb.w { background: radial-gradient(circle at 32% 28%, #fff, #f6eaf0 55%, #d3bac8); box-shadow: 0 0 8px rgba(255,255,255,0.75); }
+    .rule-orb.p { background: radial-gradient(circle at 32% 28%, #fff5f9, #ffb2cd 55%, #d6688f); box-shadow: 0 0 8px rgba(255,174,204,0.8); }
+    .rule-orb.g { background: radial-gradient(circle at 32% 28%, #fffef4, #ffe0a6 55%, #dc9d52); box-shadow: 0 0 10px rgba(255,222,158,0.85); }
+    .rule-crab { font-size: 14px; line-height: 1; flex-shrink: 0; }
+    .rule-info { display: flex; flex-direction: column; line-height: 1.25; }
+    .rule-name { font-size: 11px; color: #fff4f8; }
+    .rule-pts { font-size: 10.5px; color: var(--champagne); font-family: Georgia, serif; }
+    .rule-pts.minus { color: #e2a4b8; }
+
+    .game-ov-desc { margin-top: 10px; font-size: 12px; line-height: 1.7; color: var(--muted); }
     .game-ov-badge {
       margin-top: 10px;
-      padding: 4px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: #3f1023;
       background: linear-gradient(135deg, #ffe3ec, #f2acc4);
       font-weight: 600;
       letter-spacing: 1px;
     }
     .game-ov-btn {
-      margin-top: 16px;
-      padding: 9px 26px;
+      margin-top: 13px;
+      width: 100%;
+      height: 40px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 224, 234, 0.8);
+      border: 1px solid rgba(255, 224, 234, 0.85);
       background: linear-gradient(135deg, #ffe3ec 0%, #eca2bb 100%);
       color: #3f1023;
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(32, 8, 20, 0.35);
     }
+    .game-ov-btn:active { transform: scale(0.97); }
     .game-legend {
       margin-top: 8px;
       text-align: center;
@@ -1705,7 +1786,7 @@
         </div>
       </section>
 
-      <!-- 第 4 页：小游戏 ① 雪夜开贝寻珠 (10s) -->
+      <!-- 第 4 页：小游戏 ① 雪夜开贝寻珠 (15s) -->
       <section class="page-sheet state-far" data-idx="3">
         <div class="sheet-inner">
           <div class="eyebrow reveal d1">03 · PEARL HUNTING</div>
@@ -1714,20 +1795,53 @@
 
           <div class="game-hud reveal d2">
             <span>珠光值<strong id="gameScore">0</strong></span>
-            <span>倒计时<strong id="gameTime">10s</strong></span>
+            <span>倒计时<strong id="gameTime">15s</strong></span>
             <span>珍珠<strong id="pearlCount">0</strong></span>
+          </div>
+          <div class="game-timer-track reveal d2">
+            <div id="gameTimerFill" class="game-timer-fill"></div>
           </div>
 
           <div class="game-shell reveal d3">
             <div id="pearlGrid" class="pearl-grid"></div>
             <div id="gameOverlay" class="game-overlay">
-              <div id="gameOvTitle" class="game-ov-title serif">海螺与贝壳寻珠</div>
-              <div id="gameOvDesc" class="game-ov-desc">10 秒内点开张开的贝壳与海螺，拾取<br />白珍珠(+10) · 樱粉珠(+20) · 鎏金蝴蝶珠(+30)</div>
-              <div id="gameOvBadge" class="game-ov-badge" style="display:none;"></div>
-              <button id="startGameBtn" class="game-ov-btn" type="button">开始寻珠</button>
+              <div class="game-ov-card">
+                <div class="game-ov-emblem">
+                  <svg width="22" height="19" viewBox="0 0 28 24" aria-hidden="true">
+                    <path d="M14,21 C7,21 3,15 3,10 C3,5.5 8,2.5 14,2.5 C20,2.5 25,5.5 25,10 C25,15 21,21 14,21 Z" fill="rgba(255,222,234,0.28)" stroke="#fbd4df" stroke-width="1.2" />
+                    <line x1="14" y1="20" x2="14" y2="3" stroke="#fbd4df" stroke-width="0.8" />
+                    <circle cx="14" cy="14" r="2.6" fill="#fff9fb" />
+                  </svg>
+                </div>
+                <div id="gameOvTitle" class="game-ov-title serif">海螺与贝壳寻珠</div>
+                <div id="gameOvPill" class="game-ov-pill">限时 15 秒 · 点开张开的壳拾珠</div>
+
+                <div id="gameRuleGrid" class="rule-grid">
+                  <div class="rule-chip">
+                    <span class="rule-orb w"></span>
+                    <span class="rule-info"><span class="rule-name">莹润白珠</span><span class="rule-pts">+10 分</span></span>
+                  </div>
+                  <div class="rule-chip">
+                    <span class="rule-orb p"></span>
+                    <span class="rule-info"><span class="rule-name">稀有樱粉珠</span><span class="rule-pts">+20 分</span></span>
+                  </div>
+                  <div class="rule-chip">
+                    <span class="rule-orb g"></span>
+                    <span class="rule-info"><span class="rule-name">鎏金蝴蝶珠</span><span class="rule-pts">+30 分</span></span>
+                  </div>
+                  <div class="rule-chip">
+                    <span class="rule-crab">🦀</span>
+                    <span class="rule-info"><span class="rule-name">调皮小螃蟹</span><span class="rule-pts minus">-5 分</span></span>
+                  </div>
+                </div>
+
+                <div id="gameOvDesc" class="game-ov-desc" style="display:none;"></div>
+                <div id="gameOvBadge" class="game-ov-badge" style="display:none;"></div>
+                <button id="startGameBtn" class="game-ov-btn" type="button">开始寻珠</button>
+              </div>
             </div>
           </div>
-          <div class="game-legend reveal d4">点亮张开的贝壳与海螺 · 避开偷溜进壳的小螃蟹</div>
+          <div class="game-legend reveal d4">点中鎏金蝴蝶珠，会有发光蝴蝶从壳中飞出</div>
         </div>
       </section>
 
@@ -2461,7 +2575,8 @@
       running: false,
       score: 0,
       pearls: 0,
-      timeLeft: 10,
+      duration: 15,
+      timeLeft: 15,
       cells: [],
       countdownId: null,
       spawnId: null,
@@ -2488,17 +2603,20 @@
         this.running = true;
         this.score = 0;
         this.pearls = 0;
-        this.timeLeft = 10;
+        this.timeLeft = this.duration;
         $("gameScore").textContent = "0";
         $("pearlCount").textContent = "0";
-        $("gameTime").textContent = "10s";
+        $("gameTime").textContent = `${this.duration}s`;
+        $("gameTimerFill").style.width = "100%";
         $("gameOverlay").classList.add("hidden");
 
         this.spawnWave();
         this.spawnId = setInterval(() => this.spawnWave(), 560);
         this.countdownId = setInterval(() => {
           this.timeLeft -= 1;
-          $("gameTime").textContent = `${Math.max(0, this.timeLeft)}s`;
+          const left = Math.max(0, this.timeLeft);
+          $("gameTime").textContent = `${left}s`;
+          $("gameTimerFill").style.width = `${(left / this.duration) * 100}%`;
           if (this.timeLeft <= 0) this.finish();
         }, 1000);
       },
@@ -2567,12 +2685,16 @@
         this.stop(true);
         const toSafe = (state.toName || "你").trim();
         let rank = `2027 温柔拾贝人`;
-        if (this.score >= 130) rank = `2027 珍珠收藏家 · 满级好运`;
-        else if (this.score >= 80) rank = `粉雪寻珠大师`;
-        else if (this.score >= 40) rank = `听海拾光人`;
+        if (this.score >= 180) rank = `2027 珍珠收藏家 · 满级好运`;
+        else if (this.score >= 110) rank = `粉雪寻珠大师`;
+        else if (this.score >= 55) rank = `听海拾光人`;
 
         $("gameOvTitle").textContent = `寻得 ${this.pearls} 颗珍珠 · ${this.score} 分`;
-        $("gameOvDesc").innerHTML = `把 2027 最温柔的贝壳与珠光<br />统统送给${toSafe}～`;
+        $("gameOvPill").textContent = "15 秒寻珠战绩";
+        $("gameRuleGrid").style.display = "none";
+        const desc = $("gameOvDesc");
+        desc.innerHTML = `把 2027 最温柔的贝壳与珠光<br />统统送给${toSafe}～`;
+        desc.style.display = "block";
         const badge = $("gameOvBadge");
         badge.textContent = `✦ ${rank} ✦`;
         badge.style.display = "inline-block";
@@ -3290,7 +3412,11 @@
       const pg = q("pearlGrid"); if (pg) pg.innerHTML = "";
       const go = q("gameOverlay"); if (go) go.classList.remove("hidden");
       const gs = q("gameScore"); if (gs) gs.textContent = "0";
-      const gt = q("gameTime"); if (gt) gt.textContent = "10s";
+      const gt = q("gameTime"); if (gt) gt.textContent = "15s";
+      const gtf = q("gameTimerFill"); if (gtf) gtf.style.width = "100%";
+      const grg = q("gameRuleGrid"); if (grg) grg.style.display = "grid";
+      const god = q("gameOvDesc"); if (god) god.style.display = "none";
+      const gob = q("gameOvBadge"); if (gob) gob.style.display = "none";
       const pc = q("pearlCount"); if (pc) pc.textContent = "0";
       const crown = q("snowmanCrown"); if (crown) crown.setAttribute("opacity", "0");
       const fl = q("floatLayer"); if (fl) fl.innerHTML = "";
