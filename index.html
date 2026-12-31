@@ -1219,7 +1219,7 @@
     }
     .idea-chip:active { transform: scale(0.95); background: rgba(251, 212, 223, 0.2); }
 
-    /* ==================== 第 8 页：专属愿望孔明灯升空 ==================== */
+    /* ==================== 第 7 页：专属愿望孔明灯缓缓升空 ==================== */
     .lantern-stage {
       flex: 1;
       position: relative;
@@ -1227,33 +1227,53 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      overflow: visible;
       min-height: 230px;
     }
     .hero-lantern {
       position: relative;
+      z-index: 6;
       width: 158px;
       height: 196px;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: lanternHover 3.4s ease-in-out infinite;
+      animation: lanternHover 3.8s ease-in-out infinite;
       cursor: pointer;
+      will-change: transform, opacity;
       transition: opacity 0.4s ease;
     }
     @keyframes lanternHover {
       0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-      50% { transform: translateY(-9px) rotate(1.5deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
     }
     .hero-lantern.flying {
-      animation: lanternAscend 2.7s cubic-bezier(0.22, 0.65, 0.3, 1) forwards;
+      animation: lanternAscend 6.2s cubic-bezier(0.25, 0.42, 0.22, 1) forwards;
       pointer-events: none;
     }
+    .hero-lantern.flying .hero-lantern-glow {
+      animation: igniteBloom 1.6s ease-out forwards;
+    }
+    .hero-lantern.flying .hero-lantern-flame {
+      animation: flameRise 0.55s ease-in-out infinite;
+    }
+    @keyframes igniteBloom {
+      0% { transform: scale(1); opacity: 0.82; }
+      38% { transform: scale(1.42); opacity: 1; }
+      100% { transform: scale(1.25); opacity: 0.9; }
+    }
+    @keyframes flameRise {
+      0%, 100% { transform: scale(1.18, 1.24); opacity: 0.94; }
+      50% { transform: scale(1.36, 1.42); opacity: 1; }
+    }
     @keyframes lanternAscend {
-      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
-      35% { transform: translateY(-58px) scale(0.92) rotate(3deg); opacity: 1; }
-      75% { transform: translateY(-195px) scale(0.62) rotate(-3deg); opacity: 0.72; }
-      100% { transform: translateY(-330px) scale(0.32) rotate(2deg); opacity: 0; }
+      0%   { transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg); opacity: 1; }
+      12%  { transform: translate3d(0px, -10px, 0) scale(1.04) rotate(-1.6deg); opacity: 1; }
+      28%  { transform: translate3d(12px, -48px, 0) scale(0.99) rotate(2.8deg); opacity: 1; }
+      48%  { transform: translate3d(-14px, -112px, 0) scale(0.88) rotate(-3.2deg); opacity: 0.96; }
+      70%  { transform: translate3d(10px, -195px, 0) scale(0.70) rotate(2.4deg); opacity: 0.78; }
+      88%  { transform: translate3d(-8px, -278px, 0) scale(0.48) rotate(-1.8deg); opacity: 0.34; }
+      100% { transform: translate3d(4px, -345px, 0) scale(0.30) rotate(1deg); opacity: 0; }
     }
     .hero-lantern-glow {
       position: absolute;
@@ -1323,9 +1343,9 @@
       text-align: center;
       padding: 12px;
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(14px);
       pointer-events: none;
-      transition: all 0.75s ease;
+      transition: opacity 1.3s ease, transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .flown-keepsake.show {
       opacity: 1;
@@ -2048,7 +2068,7 @@
 
             <div id="flownKeepsake" class="flown-keepsake">
               <div id="keepsakeQuote" class="keepsake-quote serif"></div>
-              <div class="keepsake-note">✦ 心愿已随暖灯飞向 2027 粉雪夜空 ✦</div>
+              <div class="keepsake-note">✦ 心愿已随暖灯慢慢飞向 2027 粉雪夜空 ✦</div>
             </div>
           </div>
 
@@ -2409,7 +2429,16 @@
       $("wishLen").textContent = `${(state.userWish || "").length} / 36`;
     }
 
+    let lanternTimers = [];
+    let lanternEmberInterval = null;
+    function clearLanternTimers() {
+      lanternTimers.forEach(t => clearTimeout(t));
+      lanternTimers = [];
+      if (lanternEmberInterval) { clearInterval(lanternEmberInterval); lanternEmberInterval = null; }
+    }
+
     function resetHeroLantern() {
+      clearLanternTimers();
       state.lanternReleased = false;
       $("heroLantern").classList.remove("flying");
       $("flownKeepsake").classList.remove("show");
@@ -3289,14 +3318,28 @@
           });
         }
       },
+      spawnEmber(x, y) {
+        const colors = ["#ffebb8", "#ffd4e2", "#fffaf0", "#ffcf96"];
+        for (let i = 0; i < 3; i += 1) {
+          this.trailMotes.push({
+            x: x + (Math.random() - 0.5) * 26,
+            y: y + (Math.random() - 0.5) * 10,
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: -(0.35 + Math.random() * 0.65),
+            r: 1.1 + Math.random() * 1.9,
+            alpha: 0.92,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      },
       spawnLantern(x, label) {
         const chars = LANTERN_CHARS;
         this.lanterns.push({
-          x: x || this.w * (0.14 + Math.random() * 0.72),
-          y: this.h + 24,
-          vy: 0.65 + Math.random() * 0.45,
+          x: x || this.w * (0.12 + Math.random() * 0.76),
+          y: this.h + 26,
+          vy: 0.36 + Math.random() * 0.24,
           phase: Math.random() * Math.PI * 2,
-          scale: 0.78 + Math.random() * 0.38,
+          scale: 0.76 + Math.random() * 0.42,
           alpha: 0.94,
           char: label || chars[Math.floor(Math.random() * chars.length)]
         });
@@ -3798,36 +3841,71 @@
         goToPage(6);
       });
 
-      // 第 8 页：点燃并放飞写着他心愿的专属孔明灯
+      // 第 7 页：点燃并缓缓放飞写着他心愿的专属孔明灯
       const launchHeroLantern = e => {
         e.stopPropagation();
         if (state.lanternReleased) {
           resetHeroLantern();
           return;
         }
+        clearLanternTimers();
         state.lanternReleased = true;
         syncLanternWish();
-        $("heroLantern").classList.add("flying");
+        const lanternEl = $("heroLantern");
+        lanternEl.classList.remove("flying");
+        void lanternEl.offsetWidth;
+        lanternEl.classList.add("flying");
         audio.playNewYearBell();
 
         const btn = $("releaseLanternBtn");
         btn.classList.add("accepted");
-        btn.textContent = "心愿已升空 · 点击重新放飞";
+        btn.textContent = "暖灯缓缓升空中…";
 
-        for (let i = 0; i < 6; i += 1) {
-          setTimeout(() => fx.spawnLantern(window.innerWidth * (0.12 + i * 0.15)), i * 240);
+        const startRect = lanternEl.getBoundingClientRect();
+        fx.burst(startRect.left + startRect.width * 0.5, startRect.bottom - 20, 22, ["#ffebb8", "#ffd4e2", "#ffffff"]);
+        spawnFloat(50, 22, "点亮灯火，心愿正慢慢飞向夜空");
+
+        // 伴随孔明灯缓慢升空的暖光余烬拖尾
+        let ticks = 0;
+        lanternEmberInterval = setInterval(() => {
+          ticks += 1;
+          if (!state.lanternReleased || ticks > 26) {
+            if (lanternEmberInterval) { clearInterval(lanternEmberInterval); lanternEmberInterval = null; }
+            return;
+          }
+          const r = lanternEl.getBoundingClientRect();
+          if (r.width > 8) {
+            fx.spawnEmber(r.left + r.width * 0.5, r.bottom - r.height * 0.14);
+          }
+        }, 180);
+
+        // 错落缓缓升起的陪伴孔明灯与微光蝴蝶
+        for (let i = 0; i < 7; i += 1) {
+          lanternTimers.push(setTimeout(() => {
+            if (state.lanternReleased) fx.spawnLantern(window.innerWidth * (0.1 + i * 0.13));
+          }, 260 + i * 480));
         }
         for (let i = 0; i < 5; i += 1) {
-          setTimeout(() => fx.spawnButterfly(window.innerWidth * (0.2 + i * 0.15), window.innerHeight * 0.62), i * 180);
+          lanternTimers.push(setTimeout(() => {
+            if (state.lanternReleased) fx.spawnButterfly(window.innerWidth * (0.22 + i * 0.14), window.innerHeight * 0.58);
+          }, 500 + i * 620));
         }
-        fx.heartBurst(window.innerWidth * 0.5, window.innerHeight * 0.24);
-        setTimeout(() => fx.heartBurst(window.innerWidth * 0.28, window.innerHeight * 0.3), 260);
-        setTimeout(() => fx.heartBurst(window.innerWidth * 0.72, window.innerHeight * 0.3), 520);
-        spawnFloat(50, 22, "你的 2027 心愿已随灯升空");
+        lanternTimers.push(setTimeout(() => {
+          if (state.lanternReleased) fx.heartBurst(window.innerWidth * 0.5, window.innerHeight * 0.22);
+        }, 1450));
+        lanternTimers.push(setTimeout(() => {
+          if (state.lanternReleased) fx.heartBurst(window.innerWidth * 0.26, window.innerHeight * 0.28);
+        }, 2650));
+        lanternTimers.push(setTimeout(() => {
+          if (state.lanternReleased) fx.heartBurst(window.innerWidth * 0.74, window.innerHeight * 0.28);
+        }, 3600));
 
-        setTimeout(() => {
-          if (state.lanternReleased) $("flownKeepsake").classList.add("show");
-        }, 1650);
+        lanternTimers.push(setTimeout(() => {
+          if (state.lanternReleased) {
+            $("flownKeepsake").classList.add("show");
+            btn.textContent = "心愿已升空 · 点击再放一盏";
+          }
+        }, 4300));
       };
 
       $("releaseLanternBtn").addEventListener("click", launchHeroLantern);
