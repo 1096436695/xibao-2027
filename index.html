@@ -173,10 +173,15 @@
     @keyframes barWave { 0%, 100% { height: 3px; } 50% { height: 10px; } }
 
     .page-index {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
       font-size: 11px;
       letter-spacing: 3px;
       color: var(--champagne-soft);
       font-family: Georgia, serif;
+      white-space: nowrap;
     }
 
     /* ==================== 3D 磨砂玻璃翻页书 ==================== */
@@ -1038,15 +1043,15 @@
       text-align: center;
     }
 
-    /* ==================== 第 6 页：新年寄语 + 抽上上签 ==================== */
-    .letter-wrap { padding: 2px 4px; }
-    .letter-to { font-size: 16.5px; letter-spacing: 3px; color: var(--champagne); margin-bottom: 12px; }
-    .letter-text { font-size: 14.8px; line-height: 2.15; letter-spacing: 1.5px; color: rgba(255, 246, 249, 0.94); white-space: pre-wrap; }
+    /* ==================== 第 5 页：新年寄语 + 小海螺悄悄话 ==================== */
+    .letter-wrap { padding: 0 2px; }
+    .letter-to { font-size: clamp(14.5px, 4vw, 16.5px); letter-spacing: 2.5px; color: var(--champagne); margin-bottom: 10px; }
+    .letter-text { font-size: clamp(12.8px, 3.55vw, 14.6px); line-height: 1.98; letter-spacing: 0.65px; color: rgba(255, 246, 249, 0.94); white-space: pre-wrap; }
 
-    /* 第 6 页：大海螺点开显露唯一一句隐藏祝福 */
+    /* 第 5 页：小海螺点开显露隐藏悄悄话 */
     .conch-stage {
       flex: 1;
-      margin-top: 12px;
+      margin: 10px 0 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1055,8 +1060,8 @@
     }
     .big-conch-btn {
       position: relative;
-      width: 96px;
-      height: 92px;
+      width: 88px;
+      height: 84px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1071,7 +1076,7 @@
     .big-conch-btn:active { transform: scale(0.94); }
     .big-conch-btn.opened {
       animation: none;
-      transform: scale(0.9) translateY(-3px);
+      transform: scale(0.88) translateY(-2px);
     }
     .conch-halo {
       position: absolute;
@@ -1084,29 +1089,30 @@
     .big-conch-svg {
       position: relative;
       z-index: 2;
-      width: 82px;
-      height: 82px;
+      width: 76px;
+      height: 76px;
       filter: drop-shadow(0 8px 20px rgba(28, 6, 16, 0.45));
     }
     .conch-hint {
       margin-top: 8px;
-      font-size: 11.5px;
-      letter-spacing: 2px;
+      font-size: 11px;
+      letter-spacing: 1.6px;
       color: var(--muted);
       transition: opacity 0.3s ease;
     }
     .conch-hint.hidden { display: none; }
     .conch-blessing-card {
-      margin-top: 10px;
-      padding: 13px 16px;
+      margin-top: 8px;
+      padding: 10px 14px;
       border-radius: 14px;
       background: linear-gradient(145deg, rgba(255, 226, 236, 0.18), rgba(96, 34, 62, 0.42));
       border: 1px solid rgba(255, 222, 234, 0.52);
       box-shadow: 0 0 24px rgba(255, 196, 218, 0.22);
-      font-size: 14px;
-      line-height: 1.75;
-      letter-spacing: 1.4px;
+      font-size: clamp(12.5px, 3.4vw, 13.8px);
+      line-height: 1.72;
+      letter-spacing: 0.9px;
       color: #fff8fa;
+      white-space: pre-wrap;
       max-width: 100%;
       opacity: 0;
       transform: translateY(10px) scale(0.96);
@@ -1123,7 +1129,7 @@
 
     .letter-foot {
       margin-top: auto;
-      padding-top: 16px;
+      padding-top: 12px;
       border-top: 1px solid rgba(251, 212, 223, 0.2);
       display: flex;
       align-items: flex-end;
@@ -1691,6 +1697,38 @@
     }
     .lock-btn:active { transform: scale(0.97); }
 
+    /* ==================== 手机端精细排版适配 ==================== */
+    .snow-ico {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      vertical-align: -1px;
+    }
+    @media (max-width: 440px) {
+      .top-bar { padding: calc(10px + env(safe-area-inset-top)) 14px 6px; }
+      .top-pill { padding: 5px 10px; font-size: 10.5px; gap: 5px; }
+      .book-stage { padding: calc(50px + env(safe-area-inset-top)) 14px calc(38px + env(safe-area-inset-bottom)); }
+      .page-sheet { padding: 10px; border-radius: 22px; }
+      .sheet-inner { padding: 18px 16px 15px; border-radius: 14px; }
+      .sheet-inner.game-sheet { padding: 14px 11px 12px; }
+      .hair-line { margin: 9px auto; }
+      .page-title { font-size: 19.5px; }
+      .minimal-lines { font-size: 13.8px; line-height: 1.95; margin: 8px 0 10px; }
+      .poetic-body { font-size: 14.8px; line-height: 2.05; }
+      .p5-bottom { padding-top: 10px; gap: 8px; }
+    }
+    @media (max-height: 740px) {
+      .globe-dome { width: 138px; height: 138px; }
+      .snowman-stage { margin-top: 12px; }
+      .snowman-svg { width: 74px; height: 86px; }
+      .blind-card { min-height: 76px; }
+      .hero-lantern { width: 142px; height: 174px; }
+      .hero-lantern-body { width: 132px; height: 160px; padding: 16px 14px 24px; }
+      .big-conch-btn { width: 78px; height: 74px; }
+      .big-conch-svg { width: 68px; height: 68px; }
+      .page-next-btn { height: 38px; margin-top: 10px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1776,7 +1814,7 @@
     </div>
     <div id="pageIndex" class="page-index">01 / 08</div>
     <div class="top-right-group">
-      <div id="snowToggleBtn" class="top-pill" role="button" tabindex="0">❄ 飘雪</div>
+      <div id="snowToggleBtn" class="top-pill" role="button" tabindex="0"><svg class="snow-ico" viewBox="0 0 16 16" aria-hidden="true"><g stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><line x1="8" y1="1.5" x2="8" y2="14.5"/><line x1="2.4" y1="4.75" x2="13.6" y2="11.25"/><line x1="13.6" y1="4.75" x2="2.4" y2="11.25"/></g></svg><span id="snowToggleLabel">飘雪</span></div>
       <div id="fireBtn" class="top-pill" role="button" tabindex="0">烟花</div>
     </div>
   </header>
@@ -1921,7 +1959,7 @@
                   <polygon points="35,16 38,7 45,12 52,7 55,16" fill="#fbe0a2" stroke="#fff6e0" stroke-width="1" />
                 </g>
               </svg>
-              <button id="snowballBtn" class="ghost-btn" type="button">❄ 扔一颗雪球</button>
+              <button id="snowballBtn" class="ghost-btn" type="button"><svg class="snow-ico" viewBox="0 0 16 16" aria-hidden="true" style="margin-right:4px;"><g stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><line x1="8" y1="1.5" x2="8" y2="14.5"/><line x1="2.4" y1="4.75" x2="13.6" y2="11.25"/><line x1="13.6" y1="4.75" x2="2.4" y2="11.25"/></g></svg>扔一颗雪球</button>
             </div>
           </div>
           <button class="page-next-btn reveal d5" type="button" data-go="3">去拆 2027 元旦盲盒 →</button>
@@ -2165,7 +2203,7 @@
 
   <script>
         /* ENCRYPTED_BUNDLE_START */
-    const LOCKED_PAYLOAD = {"v": 1, "salt": "obQenydfvK+64G2TWD99SA==", "ct": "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", "mac": "35103d35b65bed8074543127721652153aedf673ef57f519d53ae54c8d0e82e3"};
+    const LOCKED_PAYLOAD = {"v": 1, "salt": "5zwVaO+iQ8QsfJ1bnyA1Rw==", "ct": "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", "mac": "df63ad2c9ef6dfb205576b4dd39b433c4c79fe4d037ef95f03576227dde6e4e0"};
     /* ENCRYPTED_BUNDLE_END */
 
     /* 纯 JS SHA-256（支持 HTTPS 与本地 file:// 双环境离线加解密） */
@@ -3892,7 +3930,7 @@
       $("musicBtn").addEventListener("click", () => audio.toggle());
       $("snowToggleBtn").addEventListener("click", () => {
         state.heavySnow = !state.heavySnow;
-        $("snowToggleBtn").textContent = state.heavySnow ? "❄ 大雪中" : "❄ 飘雪";
+        $("snowToggleLabel").textContent = state.heavySnow ? "大雪中" : "飘雪";
         fx.seedSnow();
         showToast(state.heavySnow ? "已切换为漫天大雪" : "已恢复轻柔细雪");
       });
