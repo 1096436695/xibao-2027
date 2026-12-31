@@ -6,9 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
-  <meta property="og:title" content="致 曦宝 · 2027 粉雪元旦 7 页礼物盒" />
-  <meta property="og:description" content="2026.09.28 — 2027.01.01，踩雪、打雪仗、接元旦好运、翻专属盲盒、放飞孔明灯。" />
-  <title>致 曦宝 · 2027</title>
+  <meta property="og:title" content="2027 · 雪夜来信" />
+  <meta property="og:description" content="输入专属暗号，开启这封 2027 雪夜来信。" />
+  <title>2027 · 雪夜来信</title>
   <style>
     :root {
       --champagne: #fbd4df;
@@ -464,7 +464,7 @@
     .seal-wrap:active .seal-btn { transform: scale(0.92); }
     .whisper-hint { font-size: 11px; letter-spacing: 2.5px; color: var(--muted); }
 
-    /* ==================== 第 2 页：9月28号 + 雪地画板 ==================== */
+    /* ==================== 第 2 页：相遇时光 + 雪地画板 ==================== */
     .big-day-wrap { margin: 4px 0 8px; text-align: center; }
     .big-day-num { font-size: 46px; font-weight: 400; letter-spacing: 3px; color: var(--champagne); line-height: 1; }
     .big-day-unit { font-size: 12px; letter-spacing: 3px; color: var(--muted); margin-left: 5px; }
@@ -910,7 +910,7 @@
     .sign-name { font-size: 13.5px; letter-spacing: 2px; color: var(--champagne); }
     .sign-date { margin-top: 4px; font-size: 10.5px; letter-spacing: 2px; color: var(--muted); font-family: Georgia, serif; }
 
-    /* ==================== 第 7 页：曦宝亲手写下 2027 心愿 ==================== */
+    /* ==================== 第 7 页：亲手写下 2027 心愿 ==================== */
     .wish-write-wrap {
       flex: 1;
       display: flex;
@@ -1286,6 +1286,118 @@
       transition: all 0.26s ease;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  
+    /* ==================== 专属暗号锁屏层 ==================== */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(28, 10, 20, 0.54);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .lock-screen.gone { display: none; }
+    .lock-card {
+      width: 100%;
+      max-width: 344px;
+      border-radius: 24px;
+      padding: 34px 26px 28px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(255, 224, 236, 0.16) 0%, rgba(56, 19, 37, 0.72) 100%);
+      border: 1px solid rgba(251, 212, 223, 0.38);
+      box-shadow: 0 30px 80px rgba(18, 4, 12, 0.62), inset 0 1px 0 rgba(255, 240, 245, 0.2);
+    }
+    .lock-crest {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 224, 236, 0.26), rgba(251, 212, 223, 0.06));
+      border: 1px solid rgba(251, 212, 223, 0.45);
+      margin-bottom: 16px;
+    }
+    .lock-title {
+      margin-top: 8px;
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: var(--ivory);
+    }
+    .lock-sub {
+      margin-top: 10px;
+      font-size: 12.5px;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .lock-input {
+      margin-top: 22px;
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      text-align: center;
+      background: rgba(255, 234, 242, 0.1);
+      border: 1px solid rgba(251, 212, 223, 0.38);
+      color: #fff8fa;
+      font-size: 16px;
+      letter-spacing: 4px;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .lock-input:focus {
+      border-color: #ffe2ec;
+      box-shadow: 0 0 18px rgba(255, 198, 220, 0.26);
+    }
+    .lock-input::placeholder {
+      color: rgba(255, 226, 236, 0.45);
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+    .lock-input.shake {
+      animation: lockShake 0.42s ease;
+      border-color: #ff9cb8;
+    }
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      45% { transform: translateX(7px); }
+      70% { transform: translateX(-5px); }
+    }
+    .lock-error {
+      min-height: 20px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      letter-spacing: 1.2px;
+      color: #ffb8ce;
+    }
+    .lock-btn {
+      margin-top: 10px;
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 224, 234, 0.82);
+      background: linear-gradient(135deg, #ffe3ec 0%, #eca2bb 100%);
+      color: #3f1023;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(38, 10, 22, 0.35);
+    }
+    .lock-btn:active { transform: scale(0.97); }
+
   </style>
 </head>
 <body>
@@ -1333,6 +1445,35 @@
   <canvas id="fxCanvas"></canvas>
   <canvas id="fgCanvas"></canvas>
   <div id="floatLayer"></div>
+  <!-- 专属暗号锁屏 -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-crest">
+        <svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true">
+          <path d="M14,21 C7,21 3,15 3,10 C3,5.5 8,2.5 14,2.5 C20,2.5 25,5.5 25,10 C25,15 21,21 14,21 Z" fill="rgba(255,222,234,0.24)" stroke="#fbd4df" stroke-width="1.2" />
+          <line x1="14" y1="20" x2="14" y2="3" stroke="#fbd4df" stroke-width="0.85" opacity="0.72" />
+          <line x1="14" y1="20" x2="8.5" y2="5" stroke="#fbd4df" stroke-width="0.8" opacity="0.6" />
+          <line x1="14" y1="20" x2="19.5" y2="5" stroke="#fbd4df" stroke-width="0.8" opacity="0.6" />
+          <circle cx="14" cy="14" r="2.4" fill="#fff8fa" />
+        </svg>
+      </div>
+      <div class="eyebrow">PRIVATE LETTER · 2027</div>
+      <h1 class="lock-title serif">雪夜来信</h1>
+      <div class="lock-sub">这是一封加了小暗号的新年礼物<br />输入专属暗号后开启</div>
+      <input
+        id="lockInput"
+        class="lock-input"
+        type="text"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder="请输入专属暗号"
+      />
+      <div id="lockError" class="lock-error"></div>
+      <button id="unlockBtn" class="lock-btn" type="button">解锁开启</button>
+    </div>
+  </div>
+
 
   <!-- 顶栏 -->
   <header class="top-bar">
@@ -1408,8 +1549,8 @@
               </svg>
               <span class="hair-line" style="margin:0;width:28px;"></span>
             </div>
-            <div class="hero-to serif reveal d2">致 <span id="p1ToName">曦宝</span></div>
-            <div class="hero-dates reveal d3" id="p1Dates">2026.09.28 — 2027.01.01</div>
+            <div class="hero-to serif reveal d2">致 <span id="p1ToName">你</span></div>
+            <div class="hero-dates reveal d3" id="p1Dates">2027.01.01</div>
 
             <div id="openSealBtn" class="seal-wrap reveal d4" role="button" tabindex="0" aria-label="拆开信封">
               <div class="seal-ring"></div>
@@ -1421,21 +1562,20 @@
         </div>
       </section>
 
-      <!-- 第 2 页：9月28号 + 雪地画板 & 双人脚印 -->
+      <!-- 第 2 页：相遇时光 + 雪地画板 & 双人脚印 -->
       <section class="page-sheet state-next" data-idx="1">
         <div class="sheet-inner">
           <div class="eyebrow reveal d1">01 · FIRST MET</div>
-          <h2 class="page-title serif reveal d1" id="p2Title">9月28号</h2>
+          <h2 class="page-title serif reveal d1" id="p2Title">相遇</h2>
           <div class="hair-line reveal d2"></div>
 
           <div class="big-day-wrap reveal d2">
-            <span class="big-day-num serif" id="nthDayNum">96</span>
+            <span class="big-day-num serif" id="nthDayNum">0</span>
             <span class="big-day-unit">DAYS</span>
-            <div class="subtle-clock" id="subtleClock">95天 · 00时 · 00分 · 00秒</div>
+            <div class="subtle-clock" id="subtleClock">0天 · 00时 · 00分 · 00秒</div>
           </div>
 
-          <div class="minimal-lines serif reveal d3">从秋天认识你，
-一转眼，一起跨进了 2027。</div>
+          <div class="minimal-lines serif reveal d3" id="p2Lines"></div>
 
           <div class="snowpad-shell reveal d4">
             <canvas id="snowPad"></canvas>
@@ -1448,18 +1588,18 @@
         </div>
       </section>
 
-      <!-- 第 3 页：吵归吵 + 打雪仗砸小雪人 -->
+      <!-- 第 3 页：雪夜小雪人 -->
       <section class="page-sheet sheet-velvet state-far" data-idx="2">
         <div class="sheet-inner">
           <div class="eyebrow reveal d1">02 · BETWEEN US</div>
-          <h2 class="page-title serif reveal d1">吵归吵，没走散</h2>
+          <h2 class="page-title serif reveal d1" id="p3Title">2027</h2>
           <div class="hair-line reveal d2"></div>
 
           <div class="poetic-block">
             <div class="poetic-body serif reveal d3" id="p3Body"></div>
 
             <div class="snowman-stage reveal d4">
-              <div id="snowmanBubble" class="snowman-bubble">点我或者扔个雪球试试</div>
+              <div id="snowmanBubble" class="snowman-bubble">轻点扔一颗雪球</div>
               <svg id="snowmanSvg" class="snowman-svg" viewBox="0 0 90 108">
                 <ellipse cx="45" cy="100" rx="32" ry="6" fill="rgba(255,232,240,0.24)" />
                 <circle cx="45" cy="75" r="22" fill="#fff4f7" stroke="#f6c4d4" stroke-width="1.2" />
@@ -1538,7 +1678,7 @@
           <div class="hair-line reveal d1"></div>
 
           <div class="letter-wrap">
-            <div class="letter-to serif reveal d2" id="p4Salutation">曦宝，</div>
+            <div class="letter-to serif reveal d2" id="p4Salutation"></div>
             <div class="letter-text serif reveal d3" id="p4Body"></div>
           </div>
 
@@ -1560,17 +1700,17 @@
 
           <div class="letter-foot reveal d5">
             <div class="fine-stamp serif" id="p4Stamp">
-              <span>岁</span><span>岁</span><span>相</span><span>伴</span>
+              <span>新</span><span>岁</span><span>顺</span><span>遂</span>
             </div>
             <div class="sign-col">
-              <div class="sign-name serif" id="p4From">一直惦记你的我</div>
+              <div class="sign-name serif" id="p4From"></div>
               <div class="sign-date">2027.01.01</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 第 7 页：让曦宝自己亲手写下 2027 心愿 -->
+      <!-- 第 7 页：亲手写下 2027 心愿 -->
       <section class="page-sheet sheet-velvet state-far" data-idx="6">
         <div class="sheet-inner">
           <div class="eyebrow reveal d1">06 · MAKE A WISH</div>
@@ -1595,7 +1735,7 @@
                 id="userWishInput"
                 class="wish-textarea"
                 maxlength="36"
-                placeholder="写下曦宝的 2027 愿望…"
+                placeholder="写下你的 2027 愿望…"
               ></textarea>
               <svg class="wish-shell-bottom" viewBox="0 0 28 24" aria-hidden="true">
                 <path d="M14,21 C7,21 3,15 3,10 C3,5.5 8,2.5 14,2.5 C20,2.5 25,5.5 25,10 C25,15 21,21 14,21 Z" fill="rgba(255,222,234,0.22)" stroke="#fbd4df" stroke-width="1.2" />
@@ -1613,7 +1753,7 @@
         </div>
       </section>
 
-      <!-- 第 8 页：放飞写着曦宝心愿的 2027 孔明灯 -->
+      <!-- 第 8 页：放飞专属 2027 孔明灯 -->
       <section class="page-sheet state-far" data-idx="7">
         <div class="sheet-inner">
           <div class="eyebrow reveal d1">07 · SKY LANTERN</div>
@@ -1624,14 +1764,14 @@
             <div id="heroLantern" class="hero-lantern" role="button" tabindex="0" title="点击点燃并放飞">
               <div class="hero-lantern-glow"></div>
               <div class="hero-lantern-body">
-                <div class="hero-lantern-tag">2027 · 曦宝的心愿</div>
-                <div id="lanternWishPreview" class="hero-lantern-wish serif">愿 2027 顺遂安稳，常欢喜</div>
+                <div id="lanternOwnerTag" class="hero-lantern-tag">2027 · 专属心愿</div>
+                <div id="lanternWishPreview" class="hero-lantern-wish serif">愿 2027 顺遂安稳</div>
                 <div class="hero-lantern-flame"></div>
               </div>
             </div>
 
             <div id="flownKeepsake" class="flown-keepsake">
-              <div id="keepsakeQuote" class="keepsake-quote serif">「愿 2027 顺遂安稳，常欢喜」</div>
+              <div id="keepsakeQuote" class="keepsake-quote serif"></div>
               <div class="keepsake-note">✦ 心愿已随暖灯飞向 2027 粉雪夜空 ✦</div>
             </div>
           </div>
@@ -1703,52 +1843,158 @@
   <div id="toast"></div>
 
   <script>
-    /* DEFAULT_CONFIG_START */
-    const DEFAULT_CONFIG = {
-      toName: "曦宝",
-      fromName: "一直惦记你的我",
-      meetDate: "2026-09-28",
-      stamp: "岁岁相伴",
-      p3Text: "虽然闹过小脾气，\n偶尔拉黑删除，\n\n但每次回头，你都还在。",
-      p4Text: "2027，元旦快乐。\n谢谢你一直接住我的小脾气。\n\n愿你新的一年顺遂安稳，\n也继续乖乖留在我身边。"
-    };
-    /* DEFAULT_CONFIG_END */
+        /* ENCRYPTED_BUNDLE_START */
+    const LOCKED_PAYLOAD = {"v": 1, "salt": "qFlndnvN7d0I2LWOB0Clbw==", "ct": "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", "mac": "982f11f1372e87bc89129a4930a90390eda3a1f6b54e8ffe4b228ce3f746d7e5"};
+    /* ENCRYPTED_BUNDLE_END */
 
-    const SNOWMAN_LINES = [
-      "哎呀，雪球砸到我啦",
-      "好啦好啦，不生气了",
-      "元旦快乐，记得多穿点",
-      "下次闹脾气要来哄我哦",
-      "投降啦！封你为掷雪球冠军"
-    ];
+    /* 纯 JS SHA-256（支持 HTTPS 与本地 file:// 双环境离线加解密） */
+    function sha256Bytes(bytes) {
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+      const l = bytes.length;
+      const padLen = ((l + 9 + 63) >> 6) << 6;
+      const buf = new Uint8Array(padLen);
+      buf.set(bytes);
+      buf[l] = 0x80;
+      const bitHi = Math.floor((l * 8) / 0x100000000);
+      const bitLo = (l * 8) >>> 0;
+      const dv = new DataView(buf.buffer);
+      dv.setUint32(padLen - 8, bitHi, false);
+      dv.setUint32(padLen - 4, bitLo, false);
+      const w = new Uint32Array(64);
+      for (let off = 0; off < padLen; off += 64) {
+        for (let i = 0; i < 16; i += 1) w[i] = dv.getUint32(off + i * 4, false);
+        for (let i = 16; i < 64; i += 1) {
+          const s0 = ((w[i-15]>>>7)|(w[i-15]<<25)) ^ ((w[i-15]>>>18)|(w[i-15]<<14)) ^ (w[i-15]>>>3);
+          const s1 = ((w[i-2]>>>17)|(w[i-2]<<15)) ^ ((w[i-2]>>>19)|(w[i-2]<<13)) ^ (w[i-2]>>>10);
+          w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+        }
+        let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+        for (let i = 0; i < 64; i += 1) {
+          const S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
+          const ch = (e & f) ^ ((~e) & g);
+          const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+          const S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+        }
+        h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+        h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+      }
+      const out = new Uint8Array(32);
+      const odv = new DataView(out.buffer);
+      [h0,h1,h2,h3,h4,h5,h6,h7].forEach((val, idx) => odv.setUint32(idx * 4, val, false));
+      return out;
+    }
 
-    const BLIND_VOUCHERS = [
-      { front: "福", name: "2027 奶茶券", desc: "新年第一杯热奶茶随时兑现" },
-      { front: "喜", name: "元旦电影券", desc: "陪你看一场你选的电影" },
-      { front: "雪", name: "专属哄哄券", desc: "闹脾气立刻生效不隔夜" },
-      { front: "灯", name: "烟花约定券", desc: "2027 一起看一次真的烟花" },
-      { front: "安", name: "暖心夜宵券", desc: "想吃什么随时喊我陪你" },
-      { front: "愿", name: "全年偏爱券", desc: "2027 偏爱无限续杯" }
-    ];
+    function bytesToHex(u8) {
+      return Array.from(u8, b => b.toString(16).padStart(2, "0")).join("");
+    }
 
-    const FORTUNES = [
-      { badge: "上上签", tag: "2027 上上签 · 偏爱", text: "新年的风雪很大，但偏爱和好运都会稳稳落向你。" },
-      { badge: "大吉", tag: "2027 大吉 · 顺遂", text: "所念皆如愿，所行皆坦途，烦心事自动靠边站。" },
-      { badge: "上上签", tag: "2027 上上签 · 长伴", text: "从 9.28 开始的缘分，2027 会比去年更温柔。" },
-      { badge: "大吉", tag: "2027 大吉 · 喜乐", text: "钱包鼓鼓，睡得安稳，每天都有开心的小事发生。" },
-      { badge: "上上签", tag: "2027 上上签 · 胜意", text: "吵架不隔夜，回头总有人接住你的情绪与期待。" }
-    ];
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+      return out;
+    }
 
-    const FLOATING_LINES = [
-      "2027 元旦快乐",
-      "下雪了，新年快乐",
-      "吵归吵，没走散",
-      "很高兴在秋天认识你",
-      "岁岁常欢愉"
-    ];
+    function bytesToB64(u8) {
+      let bin = "";
+      for (let i = 0; i < u8.length; i += 1) bin += String.fromCharCode(u8[i]);
+      return btoa(bin);
+    }
+
+    function concatBytes(...arrs) {
+      const total = arrs.reduce((s, a) => s + a.length, 0);
+      const out = new Uint8Array(total);
+      let off = 0;
+      arrs.forEach(a => { out.set(a, off); off += a.length; });
+      return out;
+    }
+
+    function deriveLockKey(passcode, salt, rounds = 2000) {
+      const passBytes = new TextEncoder().encode(String(passcode || "").trim().toLowerCase());
+      let d = sha256Bytes(concatBytes(salt, passBytes));
+      for (let i = 1; i < rounds; i += 1) {
+        d = sha256Bytes(concatBytes(d, salt));
+      }
+      return d;
+    }
+
+    function decryptBundle(bundle, passcode) {
+      try {
+        const salt = b64ToBytes(bundle.salt);
+        const ct = b64ToBytes(bundle.ct);
+        const key = deriveLockKey(passcode, salt);
+        const expectedMac = bytesToHex(sha256Bytes(concatBytes(key, ct, salt)));
+        if (expectedMac !== bundle.mac) return null;
+        const plain = new Uint8Array(ct.length);
+        let blockIdx = 0;
+        for (let pos = 0; pos < ct.length; pos += 32) {
+          const ctr = new Uint8Array(4);
+          new DataView(ctr.buffer).setUint32(0, blockIdx, false);
+          const ks = sha256Bytes(concatBytes(key, salt, ctr));
+          const len = Math.min(32, ct.length - pos);
+          for (let i = 0; i < len; i += 1) plain[pos + i] = ct[pos + i] ^ ks[i];
+          blockIdx += 1;
+        }
+        return JSON.parse(new TextDecoder().decode(plain));
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function encryptBundle(obj, passcode) {
+      const salt = new Uint8Array(16);
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(salt);
+      else for (let i = 0; i < 16; i += 1) salt[i] = Math.floor(Math.random() * 256);
+      const key = deriveLockKey(passcode, salt);
+      const plain = new TextEncoder().encode(JSON.stringify(obj));
+      const ct = new Uint8Array(plain.length);
+      let blockIdx = 0;
+      for (let pos = 0; pos < plain.length; pos += 32) {
+        const ctr = new Uint8Array(4);
+        new DataView(ctr.buffer).setUint32(0, blockIdx, false);
+        const ks = sha256Bytes(concatBytes(key, salt, ctr));
+        const len = Math.min(32, plain.length - pos);
+        for (let i = 0; i < len; i += 1) ct[pos + i] = plain[pos + i] ^ ks[i];
+        blockIdx += 1;
+      }
+      return {
+        v: 1,
+        salt: bytesToB64(salt),
+        ct: bytesToB64(ct),
+        mac: bytesToHex(sha256Bytes(concatBytes(key, ct, salt)))
+      };
+    }
+
+    let SNOWMAN_LINES = ["雪球砸到我啦", "元旦快乐"];
+    let BLIND_VOUCHERS = [];
+    let FORTUNES = [];
+    let FLOATING_LINES = ["2027 元旦快乐"];
+    let LANTERN_CHARS = ["27", "安", "喜", "顺", "愿"];
 
     const state = {
-      ...DEFAULT_CONFIG,
+      toName: "",
+      fromName: "",
+      meetDate: "2027-01-01",
+      stamp: "新岁顺遂",
+      p2Lines: "",
+      p3Title: "",
+      p3Text: "",
+      p4Text: "",
+      unlocked: false,
+      activePasscode: "",
       page: 0,
       total: 8,
       musicPlaying: false,
@@ -1803,35 +2049,38 @@
     function pad2(n) { return n < 10 ? `0${n}` : `${n}`; }
     function parseDate(str) {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || "");
-      return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 0, 0, 0) : new Date(2026, 8, 28, 0, 0, 0);
+      return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 0, 0, 0) : new Date(2027, 0, 1, 0, 0, 0);
     }
     function dotDate(str) {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || "");
-      return m ? `${m[1]}.${m[2]}.${m[3]}` : "2026.09.28";
+      return m ? `${m[1]}.${m[2]}.${m[3]}` : "2027.01.01";
     }
     function cnMonthDay(str) {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || "");
-      return m ? `${Number(m[2])}月${Number(m[3])}号` : "9月28号";
+      return m ? `${Number(m[2])}月${Number(m[3])}号` : "相遇";
     }
     function splitStamp(s) {
-      const arr = Array.from((s || "岁岁相伴").trim());
+      const arr = Array.from((s || "新岁顺遂").trim());
       while (arr.length < 4) arr.push("安");
       return arr.slice(0, 4);
     }
 
     function render() {
-      const toSafe = (state.toName || "曦宝").trim();
-      const fromSafe = (state.fromName || "一直惦记你的我").trim();
+      const toSafe = (state.toName || "你").trim();
+      const fromSafe = (state.fromName || "我").trim();
 
-      document.title = `致 ${toSafe} · 2027`;
+      document.title = state.unlocked ? `致 ${toSafe} · 2027` : "2027 · 雪夜来信";
       $("p1ToName").textContent = toSafe;
       $("p1Dates").textContent = `${dotDate(state.meetDate)} — 2027.01.01`;
       $("p2Title").textContent = cnMonthDay(state.meetDate);
+      $("p2Lines").textContent = state.p2Lines || "";
+      $("p3Title").textContent = state.p3Title || "";
       $("p3Body").textContent = state.p3Text;
       $("p4Salutation").textContent = `${toSafe}，`;
       $("p4Body").textContent = state.p4Text;
       $("p4From").textContent = fromSafe;
       $("userWishInput").placeholder = `写下${toSafe}的 2027 愿望…`;
+      $("lanternOwnerTag").textContent = `2027 · ${toSafe}的心愿`;
       syncLanternWish();
 
       const stampEl = $("p4Stamp");
@@ -1848,7 +2097,7 @@
 
     function getDisplayWish() {
       const w = (state.userWish || "").trim();
-      return w || `愿${(state.toName || "曦宝").trim()} 2027 顺遂安稳，常欢喜`;
+      return w || `愿${(state.toName || "你").trim()} 2027 顺遂安稳，常欢喜`;
     }
 
     function syncLanternWish() {
@@ -2232,7 +2481,7 @@
       },
       finish() {
         this.stop(true);
-        const toSafe = (state.toName || "曦宝").trim();
+        const toSafe = (state.toName || "你").trim();
         let rank = `2027 温柔拾贝人`;
         if (this.score >= 130) rank = `2027 珍珠收藏家 · 满级好运`;
         else if (this.score >= 80) rank = `粉雪寻珠大师`;
@@ -2484,7 +2733,7 @@
         }
       },
       spawnLantern(x, label) {
-        const chars = ["27", "安", "喜", "顺", "愿", "曦"];
+        const chars = LANTERN_CHARS;
         this.lanterns.push({
           x: x || this.w * (0.14 + Math.random() * 0.72),
           y: this.h + 24,
@@ -2775,8 +3024,8 @@
       canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext("2d");
 
-      const toSafe = (state.toName || "曦宝").trim();
-      const fromSafe = (state.fromName || "一直惦记你的我").trim();
+      const toSafe = (state.toName || "你").trim();
+      const fromSafe = (state.fromName || "我").trim();
       const stampChars = splitStamp(state.stamp);
       const wishLine = (state.userWish || "").trim();
       const body = wishLine
@@ -2910,22 +3159,33 @@
     }
 
     function exportHtml() {
-      const toSafe = (state.toName || "曦宝").trim();
-      const cfgBlock = `/* DEFAULT_CONFIG_START */\n    const DEFAULT_CONFIG = ${JSON.stringify({
+      const toSafe = (state.toName || "你").trim();
+      const freshBundle = encryptBundle({
         toName: toSafe,
-        fromName: (state.fromName || "一直惦记你的我").trim(),
+        fromName: (state.fromName || "我").trim(),
         meetDate: state.meetDate,
         stamp: state.stamp,
+        p2Lines: state.p2Lines,
+        p3Title: state.p3Title,
         p3Text: state.p3Text,
-        p4Text: state.p4Text
-      }, null, 6).replace(/\n/g, "\n    ")};\n    /* DEFAULT_CONFIG_END */`;
+        p4Text: state.p4Text,
+        snowmanLines: SNOWMAN_LINES,
+        vouchers: BLIND_VOUCHERS,
+        fortunes: FORTUNES,
+        floatingLines: FLOATING_LINES,
+        lanternChars: LANTERN_CHARS
+      }, state.activePasscode || "2027");
+      const cfgBlock = `/* ENCRYPTED_BUNDLE_START */\n    const LOCKED_PAYLOAD = ${JSON.stringify(freshBundle)};\n    /* ENCRYPTED_BUNDLE_END */`;
 
       const clone = document.documentElement.cloneNode(true);
       const q = id => clone.querySelector(`#${id}`);
       const titleEl = clone.querySelector("title");
-      if (titleEl) titleEl.textContent = `致 ${toSafe} · 2027`;
+      if (titleEl) titleEl.textContent = "2027 · 雪夜来信";
       const ogTitle = clone.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute("content", `致 ${toSafe} · 2027 粉雪元旦 7 页礼物盒`);
+      if (ogTitle) ogTitle.setAttribute("content", "2027 · 雪夜来信");
+      const ls = q("lockScreen"); if (ls) ls.classList.remove("unlocked", "gone");
+      const li = q("lockInput"); if (li) li.value = "";
+      const le = q("lockError"); if (le) le.textContent = "";
 
       const bgEl = q("bgAtmosphere"); if (bgEl) bgEl.setAttribute("data-page", "0");
       const pi = q("pageIndex"); if (pi) pi.textContent = "01 / 08";
@@ -2967,8 +3227,11 @@
       const rBtn = q("releaseLanternBtn"); if (rBtn) { rBtn.classList.remove("accepted"); rBtn.textContent = "点燃并放飞这盏孔明灯"; }
       const tEl = q("toast"); if (tEl) { tEl.classList.remove("show"); tEl.textContent = ""; }
 
+      ["p1ToName", "p1Dates", "p2Title", "p2Lines", "p3Title", "p3Body", "p4Salutation", "p4Body", "p4From", "lanternWishPreview", "keepsakeQuote"].forEach(id => {
+        const el = q(id); if (el) el.textContent = "";
+      });
       const out = ("<!DOCTYPE html>\n" + clone.outerHTML).replace(
-        /\/\* DEFAULT_CONFIG_START \*\/[\s\S]*?\/\* DEFAULT_CONFIG_END \*\//,
+        /\/\* ENCRYPTED_BUNDLE_START \*\/[\s\S]*?\/\* ENCRYPTED_BUNDLE_END \*\//,
         cfgBlock
       );
       const blob = new Blob([out], { type: "text/html;charset=utf-8" });
@@ -3015,7 +3278,7 @@
         fx.salvo(3); fx.heartBurst(window.innerWidth * 0.5, window.innerHeight * 0.24);
         fx.spawnButterfly(window.innerWidth * 0.44, window.innerHeight * 0.56);
         fx.spawnButterfly(window.innerWidth * 0.56, window.innerHeight * 0.56);
-        spawnFloat(50, 25, `${(state.toName || "曦宝").trim()}，2027 元旦快乐`);
+        spawnFloat(50, 25, `${(state.toName || "你").trim()}，2027 元旦快乐`);
         goToPage(1);
       });
 
@@ -3062,7 +3325,7 @@
         fx.spawnButterfly(rect.right - 46, rect.top + 18);
       });
 
-      // 第 7 页：曦宝亲手写愿望 → 跳转第 8 页放飞专属孔明灯
+      // 第 7 页：亲手写愿望 → 跳转第 8 页放飞专属孔明灯
       $("userWishInput").addEventListener("input", e => {
         state.userWish = e.target.value;
         syncLanternWish();
@@ -3186,7 +3449,7 @@
         if (!state.posterUrl) return;
         const a = document.createElement("a");
         a.href = state.posterUrl;
-        a.download = `2027-致${(state.toName || "曦宝").trim()}.png`;
+        a.download = `2027-致${(state.toName || "你").trim()}.png`;
         document.body.appendChild(a); a.click(); a.remove();
       });
 
@@ -3208,14 +3471,63 @@
       });
     }
 
-    loadInitialConfig();
-    render();
+    function applyUnlockedData(data, pass) {
+      state.toName = data.toName || "你";
+      state.fromName = data.fromName || "我";
+      state.meetDate = data.meetDate || "2027-01-01";
+      state.stamp = data.stamp || "新岁顺遂";
+      state.p2Lines = data.p2Lines || "";
+      state.p3Title = data.p3Title || "";
+      state.p3Text = data.p3Text || "";
+      state.p4Text = data.p4Text || "";
+      if (Array.isArray(data.snowmanLines)) SNOWMAN_LINES = data.snowmanLines;
+      if (Array.isArray(data.vouchers)) BLIND_VOUCHERS = data.vouchers;
+      if (Array.isArray(data.fortunes)) FORTUNES = data.fortunes;
+      if (Array.isArray(data.floatingLines)) FLOATING_LINES = data.floatingLines;
+      if (Array.isArray(data.lanternChars)) LANTERN_CHARS = data.lanternChars;
+      state.unlocked = true;
+      state.activePasscode = pass;
+      loadInitialConfig();
+      render();
+      blindBox.build();
+    }
+
+    function attemptUnlock() {
+      const inp = $("lockInput");
+      const err = $("lockError");
+      const raw = (inp.value || "").trim();
+      if (!raw) {
+        err.textContent = "请输入专属暗号哦～";
+        inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
+        return;
+      }
+      const decrypted = decryptBundle(LOCKED_PAYLOAD, raw);
+      if (!decrypted) {
+        err.textContent = "暗号不对哦，再想想～";
+        inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
+        return;
+      }
+      err.textContent = "";
+      applyUnlockedData(decrypted, raw.toLowerCase());
+      audio.playChime();
+      fx.burst(window.innerWidth * 0.5, window.innerHeight * 0.42, 28);
+      fx.spawnButterfly(window.innerWidth * 0.44, window.innerHeight * 0.46);
+      fx.spawnButterfly(window.innerWidth * 0.56, window.innerHeight * 0.46);
+      const ls = $("lockScreen");
+      ls.classList.add("unlocked");
+      setTimeout(() => ls.classList.add("gone"), 620);
+    }
+
+    $("unlockBtn").addEventListener("click", attemptUnlock);
+    $("lockInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") attemptUnlock();
+    });
+
     snowPad.init();
     pearlGame.init();
-    blindBox.build();
     bindEvents();
     fx.init();
-    setInterval(updateClock, 1000);
+    setInterval(() => { if (state.unlocked) updateClock(); }, 1000);
   </script>
 </body>
 </html>
