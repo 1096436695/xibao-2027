@@ -629,274 +629,294 @@
     }
     .ghost-btn:active { transform: scale(0.95); }
 
-    /* ==================== 第 4 页：小游戏 ① 雪夜开贝寻珠 (10s) ==================== */
-    .game-hud {
+    /* ==================== 第 8 页：雪夜叠叠消（羊了个羊三消） ==================== */
+    .sheet-inner.game-sheet {
+      padding: 16px 13px 14px;
+    }
+    .sheep-sub {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .sheep-hud {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 14px;
+      padding: 6px 11px;
       border-radius: 12px;
       background: rgba(255, 226, 236, 0.1);
       border: 1px solid rgba(251, 212, 223, 0.28);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--champagne);
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       margin-bottom: 8px;
     }
-    .game-hud strong {
+    .sheep-hud strong {
       font-family: Georgia, serif;
-      font-size: 15px;
-      color: #fff7fa;
-      margin-left: 4px;
+      font-size: 14px;
+      color: #fff8fa;
+      margin: 0 2px;
     }
-
-    .game-timer-track {
-      width: 100%;
-      height: 4px;
+    .sheep-mini-btn {
+      padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(255, 224, 236, 0.14);
-      overflow: hidden;
-      margin-bottom: 9px;
+      background: rgba(251, 212, 223, 0.16);
+      border: 1px solid rgba(251, 212, 223, 0.42);
+      color: #fff5f8;
+      font-size: 11px;
+      letter-spacing: 1px;
+      cursor: pointer;
     }
-    .game-timer-fill {
-      width: 100%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ffe2ec 0%, #f59bb9 60%, #fbe0a2 100%);
-      transition: width 0.35s linear;
-    }
+    .sheep-mini-btn:active { transform: scale(0.94); }
 
-    .game-shell {
+    .sheep-arena {
       position: relative;
       flex: 1;
-      min-height: 282px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(251, 212, 223, 0.34);
-      background: radial-gradient(circle at 50% 28%, rgba(124, 46, 82, 0.45) 0%, rgba(44, 15, 30, 0.62) 100%);
-      padding: 11px;
+      min-height: 174px;
+      border-radius: 16px;
+      border: 1px solid rgba(251, 212, 223, 0.28);
+      background: radial-gradient(circle at 50% 35%, rgba(124, 46, 82, 0.42) 0%, rgba(36, 11, 24, 0.64) 100%);
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
-
-    .pearl-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      gap: 9px;
-    }
-
-    .shell-cell {
+    .sheep-board {
       position: relative;
-      border-radius: 14px;
-      background: linear-gradient(155deg, rgba(255, 230, 240, 0.11), rgba(68, 22, 44, 0.34));
-      border: 1px solid rgba(251, 212, 223, 0.24);
+      width: 272px;
+      height: 166px;
+      flex-shrink: 0;
+      transform-origin: center center;
+    }
+    .sheep-board.shuffling {
+      animation: sheepShufflePop 0.38s ease;
+    }
+    @keyframes sheepShufflePop {
+      0%, 100% { transform: scale(var(--board-scale, 1)); }
+      45% { transform: scale(calc(var(--board-scale, 1) * 0.94)); }
+    }
+
+    .sheep-tile {
+      position: absolute;
+      width: 38px;
+      height: 42px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #fffafd 0%, #fce6ef 100%);
+      border: 1px solid #f6c2d5;
+      box-shadow: 0 4px 0 #b86a88, 0 6px 12px rgba(20, 4, 12, 0.42);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.22s ease, border-color 0.22s ease, transform 0.14s ease;
+      transition: filter 0.2s ease, transform 0.14s ease, opacity 0.2s ease;
+      user-select: none;
     }
-    .shell-cell:active { transform: scale(0.94); }
-
-    .shell-cell.open {
-      background: radial-gradient(circle at 50% 45%, rgba(255, 220, 234, 0.32) 0%, rgba(96, 34, 64, 0.4) 100%);
-      border-color: rgba(255, 228, 240, 0.72);
-      box-shadow: 0 0 20px rgba(255, 198, 220, 0.32);
+    .sheep-tile:not(.blocked):active {
+      transform: translateY(2px) scale(0.95);
+      box-shadow: 0 2px 0 #b86a88, 0 3px 8px rgba(20, 4, 12, 0.36);
     }
-
-    .shell-art {
-      width: 52px;
-      height: 46px;
-      opacity: 0.88;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    .sheep-tile.blocked {
+      filter: brightness(0.45) saturate(0.7);
+      box-shadow: 0 3px 0 #42182b, 0 4px 8px rgba(10, 2, 6, 0.45);
+      cursor: default;
     }
-    .shell-cell.open .shell-art {
-      opacity: 1;
-      transform: translateY(6px) scale(1.06);
-    }
-
-    .pearl-orb {
-      position: absolute;
-      top: 14%;
-      left: 50%;
-      transform: translate(-50%, 10px) scale(0.35);
-      opacity: 0;
+    .sheep-tile svg {
+      width: 25px;
+      height: 25px;
+      display: block;
       pointer-events: none;
-      transition: transform 0.26s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .sheep-temp-row {
+      margin-top: 7px;
+      min-height: 44px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      background: rgba(255, 224, 236, 0.06);
+      border: 1px dashed rgba(251, 212, 223, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .sheep-temp-hint {
+      font-size: 10.5px;
+      letter-spacing: 1px;
+      color: rgba(255, 224, 236, 0.46);
+    }
+    .sheep-temp-tile {
+      position: relative;
+      width: 36px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fffafd 0%, #fce6ef 100%);
+      border: 1px solid #f6c2d5;
+      box-shadow: 0 3px 0 #b86a88, 0 4px 10px rgba(20, 4, 12, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: trayPopIn 0.2s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+    .sheep-temp-tile:active { transform: translateY(2px) scale(0.94); }
+    .sheep-temp-tile svg { width: 22px; height: 22px; display: block; pointer-events: none; }
+
+    .sheep-tray {
+      margin-top: 7px;
+      padding: 5px;
+      border-radius: 13px;
+      background: rgba(38, 12, 25, 0.74);
+      border: 1.5px solid rgba(251, 212, 223, 0.46);
+      box-shadow: inset 0 4px 12px rgba(14, 3, 9, 0.56);
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sheep-tray.tray-warn {
+      border-color: #ff9cb8;
+      box-shadow: inset 0 4px 12px rgba(14, 3, 9, 0.56), 0 0 16px rgba(255, 138, 174, 0.4);
+    }
+    .sheep-slot {
+      height: 42px;
+      border-radius: 8px;
+      background: rgba(255, 226, 236, 0.06);
+      border: 1px dashed rgba(251, 212, 223, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .shell-cell.open .pearl-orb {
-      opacity: 1;
-      transform: translate(-50%, -2px) scale(1);
-    }
-
-    .orb-white {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f8eef4 55%, #d6bfcc 100%);
-      box-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
-    }
-    .orb-pink {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #fff6fa 0%, #ffb4ce 55%, #d96d93 100%);
-      box-shadow: 0 0 16px rgba(255, 174, 204, 0.95);
-    }
-    .orb-gold {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #fffef5 0%, #ffe0a8 52%, #dfa258 100%);
-      box-shadow: 0 0 20px rgba(255, 224, 160, 0.98);
-      animation: goldPulse 0.8s ease-in-out infinite;
-    }
-    @keyframes goldPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
-    }
-    .orb-crab {
-      font-size: 20px;
-      line-height: 1;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
-    }
-
-    .cell-pop {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff6fa;
-      text-shadow: 0 2px 8px rgba(40, 10, 24, 0.8);
-      pointer-events: none;
-      animation: cellPopUp 0.72s ease-out forwards;
-      white-space: nowrap;
-    }
-    @keyframes cellPopUp {
-      0% { opacity: 1; transform: translate(-50%, 6px) scale(0.9); }
-      100% { opacity: 0; transform: translate(-50%, -22px) scale(1.06); }
-    }
-
-    .game-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 16px 14px;
-      background: radial-gradient(circle at 50% 24%, rgba(86, 30, 56, 0.88) 0%, rgba(34, 11, 23, 0.92) 100%);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: opacity 0.25s ease;
-      z-index: 5;
-    }
-    .game-overlay.hidden { display: none; }
-
-    .game-ov-card {
+    .sheep-tray-tile {
       width: 100%;
-      max-width: 288px;
-      border-radius: 18px;
-      padding: 16px 14px 15px;
-      background: linear-gradient(160deg, rgba(255, 228, 238, 0.14), rgba(54, 18, 36, 0.56));
-      border: 1px solid rgba(251, 212, 223, 0.34);
-      box-shadow: 0 16px 36px rgba(18, 4, 12, 0.42), inset 0 1px 0 rgba(255, 240, 246, 0.16);
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fffafd 0%, #fce6ef 100%);
+      border: 1px solid #f6c2d5;
+      box-shadow: 0 3px 0 #b86a88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: trayPopIn 0.2s cubic-bezier(0.22, 1.25, 0.36, 1);
     }
-    .game-ov-emblem {
+    .sheep-tray-tile svg { width: 22px; height: 22px; display: block; }
+    .sheep-tray-tile.matching {
+      animation: matchFlash 0.26s ease forwards;
+    }
+    @keyframes trayPopIn {
+      0% { transform: scale(0.65); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes matchFlash {
+      0% { transform: scale(1); filter: brightness(1); }
+      45% { transform: scale(1.16); filter: brightness(1.3); box-shadow: 0 0 16px #ffe2a8; }
+      100% { transform: scale(0.2); opacity: 0; }
+    }
+
+    .sheep-tools {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .sheep-tool-btn {
+      position: relative;
+      height: 36px;
+      border-radius: 999px;
+      background: linear-gradient(155deg, rgba(255, 226, 236, 0.18), rgba(74, 24, 48, 0.56));
+      border: 1px solid rgba(251, 212, 223, 0.42);
+      color: #fff6f9;
+      font-size: 12px;
+      letter-spacing: 1px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 224, 236, 0.14);
-      border: 1px solid rgba(251, 212, 223, 0.4);
-      margin-bottom: 8px;
+      gap: 4px;
     }
-    .game-ov-title { font-size: 17px; letter-spacing: 2.5px; color: #fff6f9; }
-    .game-ov-pill {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 3px 11px;
+    .sheep-tool-btn:active { transform: scale(0.95); }
+    .sheep-tool-btn.used {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
       border-radius: 999px;
-      font-size: 10.5px;
-      letter-spacing: 1.2px;
-      color: var(--champagne);
-      background: rgba(255, 224, 236, 0.1);
-      border: 1px solid rgba(251, 212, 223, 0.24);
+      background: linear-gradient(135deg, #ffe3ec, #f1a4bf);
+      color: #421124;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: Georgia, serif;
     }
-    .rule-grid {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      text-align: left;
-    }
-    .rule-chip {
+
+    .sheep-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 9px;
-      border-radius: 11px;
-      background: rgba(255, 234, 242, 0.08);
-      border: 1px solid rgba(251, 212, 223, 0.2);
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at 50% 28%, rgba(86, 30, 56, 0.88) 0%, rgba(30, 9, 20, 0.94) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-align: center;
     }
-    .rule-orb {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .sheep-overlay.hidden { display: none; }
+    .sheep-ov-card {
+      width: 100%;
+      max-width: 266px;
+      border-radius: 18px;
+      padding: 18px 16px 16px;
+      background: linear-gradient(160deg, rgba(255, 228, 238, 0.16), rgba(54, 18, 36, 0.66));
+      border: 1px solid rgba(251, 212, 223, 0.38);
+      box-shadow: 0 18px 40px rgba(16, 4, 10, 0.5);
     }
-    .rule-orb.w { background: radial-gradient(circle at 32% 28%, #fff, #f6eaf0 55%, #d3bac8); box-shadow: 0 0 8px rgba(255,255,255,0.75); }
-    .rule-orb.p { background: radial-gradient(circle at 32% 28%, #fff5f9, #ffb2cd 55%, #d6688f); box-shadow: 0 0 8px rgba(255,174,204,0.8); }
-    .rule-orb.g { background: radial-gradient(circle at 32% 28%, #fffef4, #ffe0a6 55%, #dc9d52); box-shadow: 0 0 10px rgba(255,222,158,0.85); }
-    .rule-crab { font-size: 14px; line-height: 1; flex-shrink: 0; }
-    .rule-info { display: flex; flex-direction: column; line-height: 1.25; }
-    .rule-name { font-size: 11px; color: #fff4f8; }
-    .rule-pts { font-size: 10.5px; color: var(--champagne); font-family: Georgia, serif; }
-    .rule-pts.minus { color: #e2a4b8; }
-
-    .game-ov-desc { margin-top: 10px; font-size: 12px; line-height: 1.7; color: var(--muted); }
-    .game-ov-badge {
+    .sheep-ov-title { font-size: 17px; letter-spacing: 2px; color: #fff8fa; }
+    .sheep-ov-desc { margin-top: 8px; font-size: 12px; line-height: 1.75; color: var(--muted); }
+    .sheep-ov-badge {
+      display: inline-block;
       margin-top: 10px;
-      padding: 5px 14px;
+      padding: 4px 13px;
       border-radius: 999px;
-      font-size: 11.5px;
-      color: #3f1023;
-      background: linear-gradient(135deg, #ffe3ec, #f2acc4);
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 1px;
+      color: #3f1023;
+      background: linear-gradient(135deg, #ffe3ec, #f2acc4);
     }
-    .game-ov-btn {
-      margin-top: 13px;
+    .sheep-ov-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sheep-ov-btn {
       width: 100%;
-      height: 40px;
+      height: 38px;
       border-radius: 999px;
       border: 1px solid rgba(255, 224, 234, 0.85);
       background: linear-gradient(135deg, #ffe3ec 0%, #eca2bb 100%);
       color: #3f1023;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 2.5px;
+      letter-spacing: 2px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(32, 8, 20, 0.35);
     }
-    .game-ov-btn:active { transform: scale(0.97); }
-    .game-legend {
-      margin-top: 8px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.8px;
+    .sheep-ov-btn.secondary {
+      background: rgba(251, 212, 223, 0.1);
+      border-color: rgba(251, 212, 223, 0.42);
+      color: var(--champagne);
+      font-weight: 500;
     }
+    .sheep-ov-btn:active { transform: scale(0.97); }
 
     /* ==================== 第 5 页：小游戏 ② 2027 元旦 6 格盲盒翻牌 ==================== */
     .blind-sub {
@@ -1717,7 +1737,7 @@
     </div>
   </header>
 
-  <!-- 7 页 3D 翻页书 -->
+  <!-- 8 页 3D 翻页书 -->
   <main id="bookStage" class="book-stage">
     <div class="book-wrapper">
 
@@ -1862,69 +1882,10 @@
         </div>
       </section>
 
-      <!-- 第 4 页：小游戏 ① 雪夜开贝寻珠 (15s) -->
-      <section class="page-sheet state-far" data-idx="3">
+      <!-- 第 4 页：2027 元旦 6 格专属盲盒翻牌 -->
+      <section class="page-sheet sheet-velvet state-far" data-idx="3">
         <div class="sheet-inner">
-          <div class="eyebrow reveal d1">03 · PEARL HUNTING</div>
-          <h2 class="page-title serif reveal d1">雪夜开贝寻珠</h2>
-          <div class="hair-line reveal d2"></div>
-
-          <div class="game-hud reveal d2">
-            <span>珠光值<strong id="gameScore">0</strong></span>
-            <span>倒计时<strong id="gameTime">15s</strong></span>
-            <span>珍珠<strong id="pearlCount">0</strong></span>
-          </div>
-          <div class="game-timer-track reveal d2">
-            <div id="gameTimerFill" class="game-timer-fill"></div>
-          </div>
-
-          <div class="game-shell reveal d3">
-            <div id="pearlGrid" class="pearl-grid"></div>
-            <div id="gameOverlay" class="game-overlay">
-              <div class="game-ov-card">
-                <div class="game-ov-emblem">
-                  <svg width="22" height="19" viewBox="0 0 28 24" aria-hidden="true">
-                    <path d="M14,21 C7,21 3,15 3,10 C3,5.5 8,2.5 14,2.5 C20,2.5 25,5.5 25,10 C25,15 21,21 14,21 Z" fill="rgba(255,222,234,0.28)" stroke="#fbd4df" stroke-width="1.2" />
-                    <line x1="14" y1="20" x2="14" y2="3" stroke="#fbd4df" stroke-width="0.8" />
-                    <circle cx="14" cy="14" r="2.6" fill="#fff9fb" />
-                  </svg>
-                </div>
-                <div id="gameOvTitle" class="game-ov-title serif">海螺与贝壳寻珠</div>
-                <div id="gameOvPill" class="game-ov-pill">限时 15 秒 · 点开张开的壳拾珠</div>
-
-                <div id="gameRuleGrid" class="rule-grid">
-                  <div class="rule-chip">
-                    <span class="rule-orb w"></span>
-                    <span class="rule-info"><span class="rule-name">莹润白珠</span><span class="rule-pts">+10 分</span></span>
-                  </div>
-                  <div class="rule-chip">
-                    <span class="rule-orb p"></span>
-                    <span class="rule-info"><span class="rule-name">稀有樱粉珠</span><span class="rule-pts">+20 分</span></span>
-                  </div>
-                  <div class="rule-chip">
-                    <span class="rule-orb g"></span>
-                    <span class="rule-info"><span class="rule-name">鎏金蝴蝶珠</span><span class="rule-pts">+30 分</span></span>
-                  </div>
-                  <div class="rule-chip">
-                    <span class="rule-crab">🦀</span>
-                    <span class="rule-info"><span class="rule-name">调皮小螃蟹</span><span class="rule-pts minus">-5 分</span></span>
-                  </div>
-                </div>
-
-                <div id="gameOvDesc" class="game-ov-desc" style="display:none;"></div>
-                <div id="gameOvBadge" class="game-ov-badge" style="display:none;"></div>
-                <button id="startGameBtn" class="game-ov-btn" type="button">开始寻珠</button>
-              </div>
-            </div>
-          </div>
-          <div class="game-legend reveal d4">点中鎏金蝴蝶珠，会有发光蝴蝶从壳中飞出</div>
-        </div>
-      </section>
-
-      <!-- 第 5 页：小游戏 ② 2027 元旦 6 格专属盲盒翻牌 -->
-      <section class="page-sheet sheet-velvet state-far" data-idx="4">
-        <div class="sheet-inner">
-          <div class="eyebrow reveal d1">04 · LUCKY BLIND BOX</div>
+          <div class="eyebrow reveal d1">03 · LUCKY BLIND BOX</div>
           <h2 class="page-title serif reveal d1">2027 元旦盲盒</h2>
           <div class="hair-line reveal d2"></div>
           <div class="blind-sub reveal d2">6 选 1 幸运盲盒 · 仅可抽取 1 张中奖</div>
@@ -1937,10 +1898,10 @@
         </div>
       </section>
 
-      <!-- 第 6 页：极简新年寄语 + 元旦抽上上签 -->
-      <section class="page-sheet state-far" data-idx="5">
+      <!-- 第 5 页：极简新年寄语 + 小海螺隐藏祝福 -->
+      <section class="page-sheet state-far" data-idx="4">
         <div class="sheet-inner">
-          <div class="eyebrow reveal d1">05 · NEW YEAR LETTER</div>
+          <div class="eyebrow reveal d1">04 · NEW YEAR LETTER</div>
           <div class="hair-line reveal d1"></div>
 
           <div class="letter-wrap">
@@ -1997,10 +1958,10 @@
         </div>
       </section>
 
-      <!-- 第 7 页：亲手写下 2027 心愿 -->
-      <section class="page-sheet sheet-velvet state-far" data-idx="6">
+      <!-- 第 6 页：亲手写下 2027 心愿 -->
+      <section class="page-sheet sheet-velvet state-far" data-idx="5">
         <div class="sheet-inner">
-          <div class="eyebrow reveal d1">06 · MAKE A WISH</div>
+          <div class="eyebrow reveal d1">05 · MAKE A WISH</div>
           <h2 class="page-title serif reveal d1">写下你的 2027 心愿</h2>
           <div class="hair-line reveal d2"></div>
 
@@ -2040,10 +2001,10 @@
         </div>
       </section>
 
-      <!-- 第 8 页：放飞专属 2027 孔明灯 -->
-      <section class="page-sheet state-far" data-idx="7">
+      <!-- 第 7 页：放飞专属 2027 孔明灯 -->
+      <section class="page-sheet state-far" data-idx="6">
         <div class="sheet-inner">
-          <div class="eyebrow reveal d1">07 · SKY LANTERN</div>
+          <div class="eyebrow reveal d1">06 · SKY LANTERN</div>
           <h2 class="page-title serif reveal d1">放飞 2027 孔明灯</h2>
           <div class="hair-line reveal d2"></div>
 
@@ -2071,6 +2032,48 @@
               <span id="replayLink" class="sub-link">回到封面</span>
               <span id="editLink" class="sub-link">编辑</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 8 页：压轴小游戏 · 雪夜叠叠消（羊了个羊三消） -->
+      <section class="page-sheet sheet-velvet state-far" data-idx="7">
+        <div class="sheet-inner game-sheet">
+          <div class="eyebrow reveal d1">07 · SNOW MATCH</div>
+          <h2 class="page-title serif reveal d1">雪夜叠叠消</h2>
+          <div class="sheep-sub reveal d2">点亮顶层卡牌 · 槽内凑齐 3 张相同即可消除</div>
+
+          <div class="sheep-hud reveal d2">
+            <span id="sheepLevelTag">第 1 关 · 热身</span>
+            <span>剩余<strong id="sheepRemain">18</strong>张</span>
+            <button id="sheepRestartBtn" class="sheep-mini-btn" type="button">重开</button>
+          </div>
+
+          <div id="sheepArena" class="sheep-arena reveal d3">
+            <div id="sheepBoard" class="sheep-board"></div>
+            <div id="sheepOverlay" class="sheep-overlay hidden">
+              <div class="sheep-ov-card">
+                <div id="sheepOvTitle" class="sheep-ov-title serif"></div>
+                <div id="sheepOvDesc" class="sheep-ov-desc"></div>
+                <div id="sheepOvBadge" class="sheep-ov-badge" style="display:none;"></div>
+                <div class="sheep-ov-actions">
+                  <button id="sheepPrimaryBtn" class="sheep-ov-btn" type="button">继续挑战</button>
+                  <button id="sheepSecondaryBtn" class="sheep-ov-btn secondary" type="button" style="display:none;">重新挑战</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sheepTempRow" class="sheep-temp-row reveal d3">
+            <span class="sheep-temp-hint">暂存区（使用「移出」道具后暂放于此）</span>
+          </div>
+
+          <div id="sheepTray" class="sheep-tray reveal d4"></div>
+
+          <div class="sheep-tools reveal d4">
+            <button id="btnSheepOut" class="sheep-tool-btn" type="button">移出 <span id="cntOut" class="tool-badge">1</span></button>
+            <button id="btnSheepUndo" class="sheep-tool-btn" type="button">撤回 <span id="cntUndo" class="tool-badge">2</span></button>
+            <button id="btnSheepShuffle" class="sheep-tool-btn" type="button">洗牌 <span id="cntShuffle" class="tool-badge">2</span></button>
           </div>
         </div>
       </section>
@@ -2105,7 +2108,7 @@
       <div class="field"><label>你的落款</label><input id="inputFrom" maxlength="16" /></div>
       <div class="field"><label>相识日期</label><input id="inputDate" type="date" /></div>
       <div class="field"><label>第 3 页短句</label><textarea id="inputP3" maxlength="140"></textarea></div>
-      <div class="field"><label>第 6 页新年寄语</label><textarea id="inputP4" maxlength="160"></textarea></div>
+      <div class="field"><label>第 5 页新年寄语</label><textarea id="inputP4" maxlength="160"></textarea></div>
       <div class="field"><label>四字印章</label><input id="inputStamp" maxlength="4" /></div>
       <div class="drawer-btns">
         <button id="copyUrlBtn" class="btn-champagne" type="button">复制当前专属链接</button>
@@ -2649,158 +2652,389 @@
       }
     };
 
-    /* ==================== 第 4 页：小游戏 ① 雪夜开贝寻珠 (10s) ==================== */
+    /* ==================== 第 8 页：雪夜叠叠消（羊了个羊风格多层叠牌三消） ==================== */
 
-    const SHELL_SVG = `
-      <svg class="shell-art" viewBox="0 0 60 52" aria-hidden="true">
-        <path d="M30,46 C14,46 5,33 5,21 C5,11 16,5 30,5 C44,5 55,11 55,21 C55,33 46,46 30,46 Z" fill="rgba(255,222,235,0.22)" stroke="#fbd4df" stroke-width="1.5" />
-        <line x1="30" y1="45" x2="30" y2="6" stroke="#fbd4df" stroke-width="1" opacity="0.7" />
-        <line x1="30" y1="45" x2="18" y2="9" stroke="#fbd4df" stroke-width="1" opacity="0.58" />
-        <line x1="30" y1="45" x2="42" y2="9" stroke="#fbd4df" stroke-width="1" opacity="0.58" />
-        <line x1="30" y1="45" x2="9" y2="18" stroke="#fbd4df" stroke-width="0.9" opacity="0.46" />
-        <line x1="30" y1="45" x2="51" y2="18" stroke="#fbd4df" stroke-width="0.9" opacity="0.46" />
-      </svg>`;
+    const TILE_ICONS = {
+      shell: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16,27 C7,27 3,19 3,13 C3,7.5 9,4 16,4 C23,4 29,7.5 29,13 C29,19 25,27 16,27 Z" fill="#f7b7cd" stroke="#9e3e63" stroke-width="1.5"/><line x1="16" y1="26" x2="16" y2="5" stroke="#9e3e63" stroke-width="1.1"/><line x1="16" y1="26" x2="9.5" y2="7" stroke="#9e3e63" stroke-width="1"/><line x1="16" y1="26" x2="22.5" y2="7" stroke="#9e3e63" stroke-width="1"/><circle cx="16" cy="17.5" r="3" fill="#ffffff" stroke="#d97599" stroke-width="1"/></svg>`,
+      conch: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16,4 C19,7 22,10 23,13 C26,15 27,19 26,23 C24,27 19,29 14,29 C10,28 6,24 6,19 C6,14 9,11 12,9 C13,7 14,5 16,4 Z" fill="#efb0c7" stroke="#8e3558" stroke-width="1.5"/><path d="M12,11 Q16,13 21,11 M9,16 Q16,19 24,16" fill="none" stroke="#fff7fa" stroke-width="1.3" stroke-linecap="round"/><circle cx="18.5" cy="21.5" r="2.6" fill="#ffffff"/></svg>`,
+      butterfly: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16,15 C11,5 2,6 4,14 C5,18 11,18 15,16 Z" fill="#f59ab9" stroke="#8c3054" stroke-width="1.3"/><path d="M16,15 C21,5 30,6 28,14 C27,18 21,18 17,16 Z" fill="#f59ab9" stroke="#8c3054" stroke-width="1.3"/><path d="M15,16 C10,18 6,26 11,27 C14,27 15,22 15.5,18 Z" fill="#fbd2e0" stroke="#8c3054" stroke-width="1.2"/><path d="M17,16 C22,18 26,26 21,27 C18,27 17,22 16.5,18 Z" fill="#fbd2e0" stroke="#8c3054" stroke-width="1.2"/><line x1="16" y1="10" x2="16" y2="23" stroke="#6c203e" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      snow: `<svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#7c96c8" stroke-width="1.8" stroke-linecap="round"><line x1="16" y1="4" x2="16" y2="28"/><line x1="5.6" y1="10" x2="26.4" y2="22"/><line x1="26.4" y1="10" x2="5.6" y2="22"/><path d="M13,7 L16,10 L19,7 M13,25 L16,22 L19,25 M7,14 L10.5,13 L9,9.5 M25,18 L21.5,19 L23,22.5 M25,14 L21.5,13 L23,9.5 M7,18 L10.5,19 L9,22.5" fill="none" stroke-width="1.3"/></g><circle cx="16" cy="16" r="2.6" fill="#d9e6ff" stroke="#6480b8" stroke-width="1.1"/></svg>`,
+      lantern: `<svg viewBox="0 0 32 32" aria-hidden="true"><line x1="16" y1="2" x2="16" y2="7" stroke="#9e334f" stroke-width="1.4"/><rect x="11" y="6.5" width="10" height="3" rx="1" fill="#e6a95c" stroke="#8a3846" stroke-width="1"/><ellipse cx="16" cy="16.5" rx="9" ry="8.5" fill="#e45778" stroke="#8a2440" stroke-width="1.4"/><ellipse cx="16" cy="16.5" rx="4.2" ry="8.5" fill="none" stroke="#ffd8e4" stroke-width="1"/><rect x="11" y="23.5" width="10" height="3" rx="1" fill="#e6a95c" stroke="#8a3846" stroke-width="1"/><line x1="16" y1="26.5" x2="16" y2="30.5" stroke="#d84d70" stroke-width="1.6"/></svg>`,
+      snowman: `<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="22" r="7" fill="#ffffff" stroke="#a66c85" stroke-width="1.3"/><circle cx="16" cy="12" r="5" fill="#ffffff" stroke="#a66c85" stroke-width="1.3"/><path d="M11.5,16 Q16,18.2 20.5,16" fill="none" stroke="#e45d86" stroke-width="2.4" stroke-linecap="round"/><circle cx="14.2" cy="11.2" r="1" fill="#46182c"/><circle cx="17.8" cy="11.2" r="1" fill="#46182c"/><polygon points="16,12 19,13 16,13.8" fill="#f0955a"/><path d="M12,8.2 Q16,3.2 20,8.2 Z" fill="#d95f86" stroke="#8c2e4e" stroke-width="1"/></svg>`,
+      pearl: `<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="9.5" fill="#e3a854" stroke="#9e6426" stroke-width="1.3"/><circle cx="15" cy="15.8" r="7.2" fill="#fae0a4"/><circle cx="13" cy="13.8" r="3" fill="#fffef7"/><path d="M25,5 L26,8 L29,9 L26,10 L25,13 L24,10 L21,9 L24,8 Z" fill="#f3be68"/></svg>`
+    };
 
-    const CONCH_SVG = `
-      <svg class="shell-art" viewBox="0 0 60 52" aria-hidden="true">
-        <path d="M12,38 C8,26 16,12 31,9 C44,7 53,16 50,28 C47,39 34,45 22,43 C16,42 13,40 12,38 Z" fill="rgba(255,214,228,0.22)" stroke="#fbd4df" stroke-width="1.5" />
-        <path d="M26,28 C25,22 31,17 37,19 C42,21 43,28 38,32 C32,36 22,35 19,27 C17,20 23,12 32,12" fill="none" stroke="#ffe0ec" stroke-width="1.2" stroke-linecap="round" opacity="0.82" />
-        <circle cx="31" cy="25" r="2.2" fill="#fff7fa" opacity="0.9" />
-      </svg>`;
-
-    const pearlGame = {
-      running: false,
-      score: 0,
-      pearls: 0,
-      duration: 15,
-      timeLeft: 15,
-      cells: [],
-      countdownId: null,
-      spawnId: null,
+    const sheepGame = {
+      level: 1,
+      tiles: [],
+      tray: [],
+      tempTiles: [],
+      history: [],
+      tools: { out: 1, undo: 2, shuffle: 2 },
+      reviveUsed: false,
+      animating: false,
+      ovMode: "none",
       init() {
-        const grid = $("pearlGrid");
-        grid.innerHTML = "";
-        this.cells = [];
-        for (let i = 0; i < 9; i += 1) {
-          const cell = document.createElement("div");
-          cell.className = "shell-cell";
-          const isConch = i % 2 === 1;
-          cell.innerHTML = `${isConch ? CONCH_SVG : SHELL_SVG}<div class="pearl-orb"></div>`;
-          const entry = { el: cell, orbEl: cell.querySelector(".pearl-orb"), active: null, closeTimer: null };
-          cell.addEventListener("click", e => {
-            e.stopPropagation();
-            this.pickCell(entry, e);
+        this.loadLevel(1);
+        window.addEventListener("resize", () => this.fitScale());
+      },
+      fitScale() {
+        const arena = $("sheepArena");
+        const board = $("sheepBoard");
+        if (!arena || !board) return;
+        const availW = Math.max(200, arena.clientWidth - 10);
+        const availH = Math.max(140, arena.clientHeight - 10);
+        const s = Math.min(1, availW / 272, availH / 166);
+        board.style.setProperty("--board-scale", s.toFixed(3));
+        board.style.transform = `scale(${s.toFixed(3)})`;
+      },
+      buildSlots(level) {
+        const slots = [];
+        if (level === 1) {
+          // 第 1 关 · 粉雪热身：3 层 18 张（3 种图案各 6 张，轻松通关）
+          [16, 60, 104].forEach(y => {
+            [75, 116, 157].forEach(x => slots.push({ x, y, layer: 0 }));
           });
-          this.cells.push(entry);
-          grid.appendChild(cell);
+          [38, 82].forEach(y => {
+            [96, 137].forEach(x => slots.push({ x, y, layer: 1 }));
+          });
+          slots.push({ x: 55, y: 60, layer: 1 }, { x: 178, y: 60, layer: 1 });
+          [75, 116, 157].forEach(x => slots.push({ x, y: 60, layer: 2 }));
+          return { slots, counts: { shell: 6, butterfly: 6, lantern: 6 } };
+        }
+        // 第 2 关 · 雪夜终极挑战：5 层中心金字塔(36) + 左右盲盒叠堆(6+6) = 48 张（7 种图案，皆为 3 的倍数）
+        [12, 56, 100].forEach(y => {
+          [55, 96, 137, 178].forEach(x => slots.push({ x, y, layer: 0 }));
+        });
+        [24, 68, 112].forEach(y => {
+          [75, 116, 157].forEach(x => slots.push({ x, y, layer: 1 }));
+        });
+        [36, 80].forEach(y => {
+          [55, 96, 137, 178].forEach(x => slots.push({ x, y, layer: 2 }));
+        });
+        [48, 92].forEach(y => {
+          [75, 116, 157].forEach(x => slots.push({ x, y, layer: 3 }));
+        });
+        slots.push({ x: 116, y: 70, layer: 4 });
+        for (let k = 0; k < 6; k += 1) {
+          slots.push({ x: 6, y: 32 + k * 10, layer: 10 + k });
+          slots.push({ x: 228, y: 32 + k * 10, layer: 10 + k });
+        }
+        return {
+          slots,
+          counts: { shell: 9, butterfly: 9, conch: 6, snow: 6, lantern: 6, snowman: 6, pearl: 6 }
+        };
+      },
+      loadLevel(lv) {
+        this.level = lv;
+        this.tray = [];
+        this.tempTiles = [];
+        this.history = [];
+        this.animating = false;
+        this.reviveUsed = false;
+        this.ovMode = "none";
+        this.tools = lv === 1 ? { out: 1, undo: 2, shuffle: 1 } : { out: 1, undo: 2, shuffle: 2 };
+
+        const { slots, counts } = this.buildSlots(lv);
+        const pool = [];
+        Object.keys(counts).forEach(type => {
+          for (let i = 0; i < counts[type]; i += 1) pool.push(type);
+        });
+        for (let i = pool.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+        }
+
+        this.tiles = slots.map((s, idx) => ({
+          id: idx + 1,
+          x: s.x,
+          y: s.y,
+          layer: s.layer,
+          type: pool[idx],
+          blocked: false
+        }));
+        $("sheepOverlay").classList.add("hidden");
+        this.recalcBlocked();
+        this.renderAll();
+        requestAnimationFrame(() => this.fitScale());
+      },
+      recalcBlocked() {
+        const list = this.tiles;
+        for (let i = 0; i < list.length; i += 1) {
+          const a = list[i];
+          let covered = false;
+          for (let j = 0; j < list.length; j += 1) {
+            const b = list[j];
+            if (b.layer > a.layer && Math.abs(a.x - b.x) < 34 && Math.abs(a.y - b.y) < 38) {
+              covered = true;
+              break;
+            }
+          }
+          a.blocked = covered;
         }
       },
-      start() {
-        this.stop(true);
-        this.running = true;
-        this.score = 0;
-        this.pearls = 0;
-        this.timeLeft = this.duration;
-        $("gameScore").textContent = "0";
-        $("pearlCount").textContent = "0";
-        $("gameTime").textContent = `${this.duration}s`;
-        $("gameTimerFill").style.width = "100%";
-        $("gameOverlay").classList.add("hidden");
-
-        this.spawnWave();
-        this.spawnId = setInterval(() => this.spawnWave(), 560);
-        this.countdownId = setInterval(() => {
-          this.timeLeft -= 1;
-          const left = Math.max(0, this.timeLeft);
-          $("gameTime").textContent = `${left}s`;
-          $("gameTimerFill").style.width = `${(left / this.duration) * 100}%`;
-          if (this.timeLeft <= 0) this.finish();
-        }, 1000);
+      renderAll() {
+        const remain = this.tiles.length + this.tempTiles.length;
+        $("sheepLevelTag").textContent = this.level === 1 ? "第 1 关 · 粉雪热身" : "第 2 关 · 雪夜挑战";
+        $("sheepRemain").textContent = String(remain);
+        this.renderBoard();
+        this.renderTemp();
+        this.renderTray();
+        this.renderTools();
       },
-      stop(silent) {
-        this.running = false;
-        if (this.spawnId) { clearInterval(this.spawnId); this.spawnId = null; }
-        if (this.countdownId) { clearInterval(this.countdownId); this.countdownId = null; }
-        this.cells.forEach(c => this.closeCell(c));
-        if (!silent) $("gameOverlay").classList.remove("hidden");
+      renderBoard() {
+        const board = $("sheepBoard");
+        board.innerHTML = "";
+        const sorted = this.tiles.slice().sort((a, b) => a.layer - b.layer || a.y - b.y || a.x - b.x);
+        sorted.forEach(tile => {
+          const el = document.createElement("div");
+          el.className = `sheep-tile${tile.blocked ? " blocked" : ""}`;
+          el.style.left = `${tile.x}px`;
+          el.style.top = `${tile.y}px`;
+          el.style.zIndex = String(tile.layer * 10 + 1);
+          el.innerHTML = TILE_ICONS[tile.type] || "";
+          el.addEventListener("click", e => {
+            e.stopPropagation();
+            this.pickFromBoard(tile, el);
+          });
+          board.appendChild(el);
+        });
       },
-      closeCell(entry) {
-        if (entry.closeTimer) { clearTimeout(entry.closeTimer); entry.closeTimer = null; }
-        entry.active = null;
-        entry.el.classList.remove("open");
-        entry.orbEl.innerHTML = "";
+      renderTemp() {
+        const row = $("sheepTempRow");
+        row.innerHTML = "";
+        if (!this.tempTiles.length) {
+          const hint = document.createElement("span");
+          hint.className = "sheep-temp-hint";
+          hint.textContent = "暂存区（使用「移出」道具后暂放于此）";
+          row.appendChild(hint);
+          return;
+        }
+        this.tempTiles.forEach(tile => {
+          const el = document.createElement("div");
+          el.className = "sheep-temp-tile";
+          el.innerHTML = TILE_ICONS[tile.type] || "";
+          el.addEventListener("click", e => {
+            e.stopPropagation();
+            this.pickFromTemp(tile, el);
+          });
+          row.appendChild(el);
+        });
       },
-      spawnWave() {
-        if (!this.running) return;
-        const closed = this.cells.filter(c => !c.active);
-        if (!closed.length) return;
-        const batch = Math.min(closed.length, Math.random() > 0.4 ? 2 : 1);
-        for (let k = 0; k < batch; k += 1) {
-          const idx = Math.floor(Math.random() * closed.length);
-          const target = closed.splice(idx, 1)[0];
-          const r = Math.random();
-          let item;
-          if (r < 0.42) item = { type: "white", pts: 10, label: "+10 白珍珠", html: '<span class="orb-white"></span>', life: 1150 };
-          else if (r < 0.72) item = { type: "pink", pts: 20, label: "+20 樱粉珠", html: '<span class="orb-pink"></span>', life: 980 };
-          else if (r < 0.87) item = { type: "gold", pts: 30, label: "+30 鎏金珠", html: '<span class="orb-gold"></span>', life: 860 };
-          else item = { type: "crab", pts: -5, label: "夹到手 -5", html: '<span class="orb-crab">🦀</span>', life: 950 };
-
-          target.active = item;
-          target.orbEl.innerHTML = item.html;
-          target.el.classList.add("open");
-          target.closeTimer = setTimeout(() => this.closeCell(target), item.life);
+      renderTray(matchingType) {
+        const trayEl = $("sheepTray");
+        trayEl.innerHTML = "";
+        trayEl.classList.toggle("tray-warn", this.tray.length >= 5);
+        for (let i = 0; i < 7; i += 1) {
+          const slot = document.createElement("div");
+          slot.className = "sheep-slot";
+          const tile = this.tray[i];
+          if (tile) {
+            const inner = document.createElement("div");
+            inner.className = `sheep-tray-tile${matchingType && tile.type === matchingType ? " matching" : ""}`;
+            inner.innerHTML = TILE_ICONS[tile.type] || "";
+            slot.appendChild(inner);
+          }
+          trayEl.appendChild(slot);
         }
       },
-      pickCell(entry, e) {
-        if (!this.running || !entry.active) return;
-        const item = entry.active;
-        this.closeCell(entry);
+      renderTools() {
+        $("cntOut").textContent = String(this.tools.out);
+        $("cntUndo").textContent = String(this.tools.undo);
+        $("cntShuffle").textContent = String(this.tools.shuffle);
+        $("btnSheepOut").classList.toggle("used", this.tools.out <= 0);
+        $("btnSheepUndo").classList.toggle("used", this.tools.undo <= 0);
+        $("btnSheepShuffle").classList.toggle("used", this.tools.shuffle <= 0);
+      },
+      insertToTray(tile) {
+        let insertIdx = this.tray.length;
+        for (let i = this.tray.length - 1; i >= 0; i -= 1) {
+          if (this.tray[i].type === tile.type) {
+            insertIdx = i + 1;
+            break;
+          }
+        }
+        this.tray.splice(insertIdx, 0, tile);
+      },
+      pickFromBoard(tile, el) {
+        if (this.animating || tile.blocked || this.tray.length >= 7) return;
+        const rect = el.getBoundingClientRect();
+        this.tiles = this.tiles.filter(t => t.id !== tile.id);
+        this.history.push({ tile, from: "board" });
+        this.insertToTray(tile);
+        this.recalcBlocked();
+        audio.playPop(true);
+        this.resolveTray(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      },
+      pickFromTemp(tile, el) {
+        if (this.animating || this.tray.length >= 7) return;
+        const rect = el.getBoundingClientRect();
+        this.tempTiles = this.tempTiles.filter(t => t.id !== tile.id);
+        this.history.push({ tile, from: "temp" });
+        this.insertToTray(tile);
+        audio.playPop(true);
+        this.resolveTray(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      },
+      resolveTray(fxX, fxY) {
+        const counts = {};
+        let matchType = null;
+        this.tray.forEach(t => {
+          counts[t.type] = (counts[t.type] || 0) + 1;
+          if (counts[t.type] >= 3) matchType = t.type;
+        });
 
-        this.score = Math.max(0, this.score + item.pts);
-        if (item.pts > 0) this.pearls += 1;
-        $("gameScore").textContent = String(this.score);
-        $("pearlCount").textContent = String(this.pearls);
+        if (matchType) {
+          this.animating = true;
+          this.renderBoard();
+          this.renderTemp();
+          this.renderTray(matchType);
+          this.renderTools();
+          audio.playChime();
+          const trayRect = $("sheepTray").getBoundingClientRect();
+          const bx = fxX || (trayRect.left + trayRect.width * 0.5);
+          const by = trayRect.top + 10;
+          fx.burst(bx, by, 20, ["#ffe3a8", "#ffb8cf", "#ffffff"]);
+          fx.spawnButterfly(bx, by);
 
-        audio.playPop(item.pts > 0);
-        const pop = document.createElement("span");
-        pop.className = "cell-pop";
-        pop.textContent = item.label;
-        entry.el.appendChild(pop);
-        setTimeout(() => pop.remove(), 750);
-
-        const rect = entry.el.getBoundingClientRect();
-        const cx = e.clientX || (rect.left + rect.width / 2);
-        const cy = e.clientY || (rect.top + rect.height / 2);
-        if (item.type === "gold") {
-          fx.burst(cx, cy, 24, ["#ffe3a8", "#ffb8cf", "#ffffff"]);
-          fx.spawnButterfly(cx, cy);
-        } else if (item.pts > 0) {
-          fx.burst(cx, cy, 14);
+          setTimeout(() => {
+            let removed = 0;
+            const removedIds = new Set();
+            this.tray = this.tray.filter(t => {
+              if (t.type === matchType && removed < 3) {
+                removed += 1;
+                removedIds.add(t.id);
+                return false;
+              }
+              return true;
+            });
+            this.history = this.history.filter(h => !removedIds.has(h.tile.id));
+            this.animating = false;
+            this.renderAll();
+            this.checkEnd();
+          }, 260);
+        } else {
+          this.renderAll();
+          this.checkEnd();
         }
       },
-      finish() {
-        this.stop(true);
-        const toSafe = (state.toName || "你").trim();
-        let rank = `2027 温柔拾贝人`;
-        if (this.score >= 180) rank = `2027 珍珠收藏家 · 满级好运`;
-        else if (this.score >= 110) rank = `粉雪寻珠大师`;
-        else if (this.score >= 55) rank = `听海拾光人`;
+      checkEnd() {
+        if (this.tiles.length === 0 && this.tempTiles.length === 0 && this.tray.length === 0) {
+          const toSafe = (state.toName || "你").trim();
+          audio.playNewYearBell();
+          fx.heartBurst(window.innerWidth * 0.5, window.innerHeight * 0.25);
+          for (let i = 0; i < 4; i += 1) {
+            setTimeout(() => fx.spawnButterfly(window.innerWidth * (0.25 + i * 0.16), window.innerHeight * 0.52), i * 160);
+          }
+          if (this.level === 1) {
+            this.ovMode = "next";
+            $("sheepOvTitle").textContent = "✦ 热身关轻松通关 ✦";
+            $("sheepOvDesc").innerHTML = `小试牛刀成功！<br />准备好挑战 5 层叠牌的雪夜终极关了吗？`;
+            $("sheepOvBadge").style.display = "none";
+            $("sheepPrimaryBtn").textContent = "挑战第 2 关 →";
+            $("sheepSecondaryBtn").style.display = "none";
+          } else {
+            this.ovMode = "win";
+            setTimeout(() => fx.heartBurst(window.innerWidth * 0.3, window.innerHeight * 0.3), 260);
+            setTimeout(() => fx.heartBurst(window.innerWidth * 0.7, window.innerHeight * 0.3), 520);
+            $("sheepOvTitle").textContent = `恭喜${toSafe}通关雪夜叠叠消`;
+            $("sheepOvDesc").innerHTML = `你已加入今日 0.1% 幸运星<br />2027 一整年好运统统归你～`;
+            $("sheepOvBadge").textContent = "✦ 2027 叠牌王者 · 满分好运 ✦";
+            $("sheepOvBadge").style.display = "inline-block";
+            $("sheepPrimaryBtn").textContent = "再挑战一局";
+            $("sheepSecondaryBtn").textContent = "回到第 1 关";
+            $("sheepSecondaryBtn").style.display = "block";
+          }
+          $("sheepOverlay").classList.remove("hidden");
+          return;
+        }
 
-        $("gameOvTitle").textContent = `寻得 ${this.pearls} 颗珍珠 · ${this.score} 分`;
-        $("gameOvPill").textContent = "15 秒寻珠战绩";
-        $("gameRuleGrid").style.display = "none";
-        const desc = $("gameOvDesc");
-        desc.innerHTML = `把 2027 最温柔的贝壳与珠光<br />统统送给${toSafe}～`;
-        desc.style.display = "block";
-        const badge = $("gameOvBadge");
-        badge.textContent = `✦ ${rank} ✦`;
-        badge.style.display = "inline-block";
-        $("startGameBtn").textContent = "再寻一次";
-        $("gameOverlay").classList.remove("hidden");
-        audio.playNewYearBell();
-        fx.heartBurst(window.innerWidth * 0.5, window.innerHeight * 0.28);
-        fx.spawnButterfly(window.innerWidth * 0.42, window.innerHeight * 0.48);
-        fx.spawnButterfly(window.innerWidth * 0.58, window.innerHeight * 0.48);
+        if (this.tray.length >= 7) {
+          audio.playPop(false);
+          const canRevive = !this.reviveUsed && this.tempTiles.length < 3;
+          this.ovMode = canRevive ? "revive" : "fail";
+          $("sheepOvTitle").textContent = "卡槽满啦 · 差一点点";
+          $("sheepOvDesc").innerHTML = canRevive
+            ? "别急，送你一次免广告专属复活<br />移出 3 张牌继续闯关～"
+            : "再试一次，巧用移出、撤回与洗牌就能通关！";
+          $("sheepOvBadge").style.display = "none";
+          $("sheepPrimaryBtn").textContent = canRevive ? "免费复活（移出 3 张）" : "重新挑战本关";
+          $("sheepSecondaryBtn").textContent = "重新开始本关";
+          $("sheepSecondaryBtn").style.display = canRevive ? "block" : "none";
+          $("sheepOverlay").classList.remove("hidden");
+        }
+      },
+      useOut() {
+        if (this.animating || this.tools.out <= 0) return;
+        if (!this.tray.length) { showToast("卡槽还是空的哦～"); return; }
+        const space = 3 - this.tempTiles.length;
+        if (space <= 0) { showToast("暂存区已满，先点暂存牌消掉吧"); return; }
+        const count = Math.min(space, this.tray.length);
+        const moved = this.tray.splice(0, count);
+        const movedIds = new Set(moved.map(t => t.id));
+        this.history = this.history.filter(h => !movedIds.has(h.tile.id));
+        this.tempTiles.push(...moved);
+        this.tools.out -= 1;
+        audio.playChime();
+        this.renderAll();
+        showToast(`已移出 ${count} 张牌到暂存区`);
+      },
+      useUndo() {
+        if (this.animating || this.tools.undo <= 0) return;
+        if (!this.history.length) { showToast("当前没有可撤回的一步哦"); return; }
+        const last = this.history.pop();
+        const idx = this.tray.findIndex(t => t.id === last.tile.id);
+        if (idx === -1) { showToast("该牌已消除，无法撤回"); return; }
+        this.tray.splice(idx, 1);
+        if (last.from === "board") {
+          this.tiles.push(last.tile);
+          this.recalcBlocked();
+        } else {
+          this.tempTiles.push(last.tile);
+        }
+        this.tools.undo -= 1;
+        audio.playPop(true);
+        this.renderAll();
+      },
+      useShuffle() {
+        if (this.animating || this.tools.shuffle <= 0) return;
+        if (this.tiles.length < 2) { showToast("场上只剩最后一张啦"); return; }
+        const types = this.tiles.map(t => t.type);
+        for (let i = types.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = types[i]; types[i] = types[j]; types[j] = tmp;
+        }
+        this.tiles.forEach((t, i) => { t.type = types[i]; });
+        this.tools.shuffle -= 1;
+        audio.playChime();
+        const board = $("sheepBoard");
+        board.classList.remove("shuffling"); void board.offsetWidth; board.classList.add("shuffling");
+        const r = board.getBoundingClientRect();
+        fx.burst(r.left + r.width / 2, r.top + r.height / 2, 20);
+        this.renderAll();
+        showToast("已为你重新洗牌～");
+      },
+      handleOverlayPrimary() {
+        if (this.ovMode === "next") {
+          this.loadLevel(2);
+        } else if (this.ovMode === "revive") {
+          this.reviveUsed = true;
+          const space = Math.max(1, 3 - this.tempTiles.length);
+          const count = Math.min(space, this.tray.length);
+          const moved = this.tray.splice(0, count);
+          const movedIds = new Set(moved.map(t => t.id));
+          this.history = this.history.filter(h => !movedIds.has(h.tile.id));
+          this.tempTiles.push(...moved);
+          $("sheepOverlay").classList.add("hidden");
+          audio.playChime();
+          this.renderAll();
+          showToast(`已免费复活，移出 ${count} 张牌！`);
+        } else {
+          this.loadLevel(this.level);
+        }
+      },
+      handleOverlaySecondary() {
+        if (this.ovMode === "win") this.loadLevel(1);
+        else this.loadLevel(this.level);
       }
     };
 
@@ -3270,7 +3504,7 @@
     function goToPage(idx) {
       const target = Math.max(0, Math.min(state.total - 1, idx));
       if (target === state.page && sheets[target].classList.contains("state-active")) return;
-      if (state.page === 3 && target !== 3 && pearlGame.running) pearlGame.stop(false);
+      if (target === 7) requestAnimationFrame(() => sheepGame.fitScale());
       state.page = target;
 
       $("bgAtmosphere").setAttribute("data-page", String(target));
@@ -3292,9 +3526,9 @@
         setTimeout(() => snowGlobe.shake(), 260);
       } else if (target === 2) {
         $("snowmanBubble").classList.add("show");
-      } else if (target === 5) {
+      } else if (target === 4) {
         fx.salvo(3);
-      } else if (target === 7) {
+      } else if (target === 6) {
         syncLanternWish();
         if (!state.lanternReleased) {
           fx.spawnLantern(window.innerWidth * 0.2, "27");
@@ -3515,15 +3749,10 @@
       ["editDrawer", "posterModal"].forEach(id => { const el = q(id); if (el) el.classList.add("hidden"); });
       const bgGrid = q("blindGrid"); if (bgGrid) bgGrid.innerHTML = "";
       const bc = q("blindCount"); if (bc) bc.textContent = "轻点任意 1 张卡片，揭晓你的元旦奖品";
-      const pg = q("pearlGrid"); if (pg) pg.innerHTML = "";
-      const go = q("gameOverlay"); if (go) go.classList.remove("hidden");
-      const gs = q("gameScore"); if (gs) gs.textContent = "0";
-      const gt = q("gameTime"); if (gt) gt.textContent = "15s";
-      const gtf = q("gameTimerFill"); if (gtf) gtf.style.width = "100%";
-      const grg = q("gameRuleGrid"); if (grg) grg.style.display = "grid";
-      const god = q("gameOvDesc"); if (god) god.style.display = "none";
-      const gob = q("gameOvBadge"); if (gob) gob.style.display = "none";
-      const pc = q("pearlCount"); if (pc) pc.textContent = "0";
+      const sbd = q("sheepBoard"); if (sbd) sbd.innerHTML = "";
+      const str = q("sheepTray"); if (str) { str.innerHTML = ""; str.classList.remove("tray-warn"); }
+      const stp = q("sheepTempRow"); if (stp) stp.innerHTML = '<span class="sheep-temp-hint">暂存区（使用「移出」道具后暂放于此）</span>';
+      const sov = q("sheepOverlay"); if (sov) sov.classList.add("hidden");
       const crown = q("snowmanCrown"); if (crown) crown.setAttribute("opacity", "0");
       const fl = q("floatLayer"); if (fl) fl.innerHTML = "";
       const img = q("posterImg"); if (img) img.removeAttribute("src");
@@ -3621,7 +3850,12 @@
       $("snowballBtn").addEventListener("click", triggerSnowball);
       $("snowmanSvg").addEventListener("click", triggerSnowball);
 
-      $("startGameBtn").addEventListener("click", e => { e.stopPropagation(); pearlGame.start(); });
+      $("sheepRestartBtn").addEventListener("click", e => { e.stopPropagation(); sheepGame.loadLevel(sheepGame.level); });
+      $("btnSheepOut").addEventListener("click", e => { e.stopPropagation(); sheepGame.useOut(); });
+      $("btnSheepUndo").addEventListener("click", e => { e.stopPropagation(); sheepGame.useUndo(); });
+      $("btnSheepShuffle").addEventListener("click", e => { e.stopPropagation(); sheepGame.useShuffle(); });
+      $("sheepPrimaryBtn").addEventListener("click", e => { e.stopPropagation(); sheepGame.handleOverlayPrimary(); });
+      $("sheepSecondaryBtn").addEventListener("click", e => { e.stopPropagation(); sheepGame.handleOverlaySecondary(); });
 
       $("bigConchBtn").addEventListener("click", e => {
         e.stopPropagation();
@@ -3644,7 +3878,7 @@
         }
       });
 
-      // 第 7 页：亲手写愿望 → 跳转第 8 页放飞专属孔明灯
+      // 第 6 页：亲手写愿望 → 跳转第 7 页放飞专属孔明灯
       $("userWishInput").addEventListener("input", e => {
         state.userWish = e.target.value;
         syncLanternWish();
@@ -3658,7 +3892,7 @@
         for (let i = 0; i < 3; i += 1) {
           setTimeout(() => fx.spawnButterfly(window.innerWidth * (0.35 + i * 0.15), window.innerHeight * 0.58), i * 140);
         }
-        goToPage(7);
+        goToPage(6);
       });
 
       // 第 8 页：点燃并放飞写着他心愿的专属孔明灯
@@ -3749,7 +3983,7 @@
       });
 
       stage.addEventListener("click", e => {
-        if (e.target.closest("button, input, textarea, canvas, svg, .seal-wrap, .sub-link, .big-conch-btn, .lantern-wrap, .blind-card, .hero-lantern, .shell-cell, .globe-wrap")) return;
+        if (e.target.closest("button, input, textarea, canvas, svg, .seal-wrap, .sub-link, .big-conch-btn, .lantern-wrap, .blind-card, .hero-lantern, .sheep-tile, .sheep-temp-tile, .sheep-tool-btn, .sheep-mini-btn, .sheep-ov-btn, .globe-wrap")) return;
         const x = e.clientX || window.innerWidth * 0.5;
         const y = e.clientY || window.innerHeight * 0.32;
         fx.burst(x, y, 22);
@@ -3844,7 +4078,7 @@
     });
 
     snowGlobe.init();
-    pearlGame.init();
+    sheepGame.init();
     bindEvents();
     fx.init();
     setInterval(() => { if (state.unlocked) updateClock(); }, 1000);
