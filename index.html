@@ -923,12 +923,18 @@
     }
     .blind-card.flipped { transform: rotateY(180deg); }
     .blind-card.locked { pointer-events: none; }
-    .blind-card.missed { opacity: 0.46; pointer-events: none; }
+    .blind-card.flipped .blind-front {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .blind-card.missed { pointer-events: none; }
     .blind-card.missed .blind-back {
-      background: rgba(56, 20, 38, 0.54);
-      border-color: rgba(251, 212, 223, 0.22);
+      background: rgba(56, 20, 38, 0.56);
+      border-color: rgba(251, 212, 223, 0.24);
       box-shadow: none;
     }
+    .blind-card.missed .voucher-name { color: rgba(255, 236, 242, 0.68); }
+    .blind-card.missed .voucher-desc { color: rgba(255, 224, 234, 0.52); }
     .blind-card.won .blind-back {
       border-color: #fff4f8;
       box-shadow: 0 0 28px rgba(255, 198, 220, 0.52);
